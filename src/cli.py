@@ -3,13 +3,14 @@
     python -m src.cli "How can sensor networks save battery power?" -k 5 --rerank
     python -m src.cli "Як розпізнавати арабське мовлення?" --hyde --model qwen3:0.6b
     python -m src.cli "What is BERT?" --no-rag
+    python -m src.cli "How can KV cache be compressed?" --style detailed
     python -m src.cli "..." --json        # повний результат answer() у JSON
 """
 import argparse
 import json
 
 from .citations import STATUS_LABELS
-from .generator import answer
+from .generator import STYLES, answer
 from .llm import BACKENDS
 
 
@@ -17,6 +18,8 @@ def print_result(result: dict) -> None:
     cfg = result["config"]
     print(f"\n== Відповідь ({cfg['model']}, {cfg['backend']}, RAG={'так' if cfg['use_rag'] else 'ні'}, "
           f"HyDE={'так' if cfg['hyde'] else 'ні'}, reranker={'так' if cfg['rerank'] else 'ні'})\n")
+    if result["search_query"]:
+        print(f"[пошук за перекладом: {result['search_query']}]\n")
     if result["confidence"] == "uncertain" and not result["refused"]:
         print("[!] Джерела можуть не відповідати питанню — перевірте їх.\n")
     print(result["answer"])
@@ -29,6 +32,8 @@ def print_result(result: dict) -> None:
         print(f"[відмова: {reason[result['refusal_reason']]}]")
 
     unsupported = [c for c in result["claims"] if c["status"] not in ("ok", "short")]
+    if cfg["use_rag"] and not result["refused"] and not result["citations_checked"]:
+        print("\n[перевірка цитат працює лише для англійських відповідей]")
     if result["claims"]:
         print(f"\n== Перевірка цитат: підтверджено {result['supported_ratio']:.0%} речень")
         for c in unsupported:
@@ -59,11 +64,15 @@ def main():
     p.add_argument("--hyde", action="store_true", help="пошук за гіпотетичною анотацією")
     p.add_argument("--rerank", action="store_true", help="переоцінити топ-50 cross-encoder'ом")
     p.add_argument("--no-refuse", action="store_true", help="не застосовувати поріг відмови")
+    p.add_argument("--no-translate", action="store_true", help="не перекладати неанглійське питання для пошуку")
+    p.add_argument("--style", choices=STYLES, default="short",
+                   help="формат відповіді: short (2-6 речень) або detailed (6-10 речень)")
     p.add_argument("--json", action="store_true", help="вивести повний результат у JSON")
     args = p.parse_args()
 
     result = answer(args.query, k=args.k, model=args.model, use_rag=not args.no_rag, hyde=args.hyde,
-                    rerank=args.rerank, backend=args.backend, refuse=not args.no_refuse)
+                    rerank=args.rerank, backend=args.backend, refuse=not args.no_refuse,
+                    translate=not args.no_translate, style=args.style)
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     else:

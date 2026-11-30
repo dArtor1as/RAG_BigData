@@ -1,4 +1,4 @@
-"""Покращення пошуку на рівні запиту: HyDE, reranker і дворівневий поріг відмови.
+"""Покращення пошуку на рівні запиту: переклад, HyDE, reranker і дворівневий поріг відмови.
 
 Кожне покращення вмикається прапорцем, щоб можна було виміряти його внесок окремо.
 
@@ -8,6 +8,7 @@
 """
 import argparse
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -29,6 +30,27 @@ HIGH_PERCENTILE = 95  # верхній поріг: вище нього лише 
 HYDE_SYSTEM = ("You write abstracts of computer science research papers. "
                "Reply with the abstract text only, in English, 4-6 sentences, no title.")
 HYDE_PROMPT = "Write the abstract of a paper that answers this question:\n{query}"
+
+TRANSLATE_SYSTEM = ("You translate search questions about computer science into English. "
+                    "Use the standard English names of technical terms. Keep abbreviations, names "
+                    "and formulas as they are. Reply with the translated question only.")
+
+
+def language(text: str) -> str:
+    """Груба евристика: кирилиця — "uk", інакше "en". Енкодер і reranker розуміють лише англійську."""
+    return "uk" if re.search(r"[а-яіїєґё]", text, re.IGNORECASE) else "en"
+
+
+def translate_query(query: str, model: str | None = None, backend: str | None = None) -> str:
+    """Переклад питання англійською для пошуку.
+
+    BGE розбиває кирилицю на окремі літери і на українське питання знаходить статті
+    про українську мову, а не про тему питання. Англійський переклад повертає пошук,
+    поріг і reranker до мови, на якій їх калібрували.
+    """
+    text = generate(query, system=TRANSLATE_SYSTEM, model=model, backend=backend,
+                    temperature=0.0, max_tokens=100).strip().strip('"')
+    return text or query
 
 
 def hyde_passage(query: str, model: str | None = None, backend: str | None = None) -> str:
@@ -69,15 +91,23 @@ def rerank(query: str, hits: list[dict], top_n: int) -> list[dict]:
 
 
 def retrieve(query: str, k: int = 5, hyde: bool = False, use_rerank: bool = False,
-             model: str | None = None, backend: str | None = None, timings: Timings | None = None):
+             model: str | None = None, backend: str | None = None, timings: Timings | None = None,
+             translate: bool = True):
     """Повертає (hits, info).
 
     info: relevance (косинус питання з найкращою анотацією, для порогу відмови),
-    hyde_passage (текст гіпотетичної анотації або None).
+    hyde_passage (текст гіпотетичної анотації або None),
+    search_query (англійський переклад, за яким шукали, або None, якщо питання англійською).
     """
     timings = timings if timings is not None else Timings()
     retriever = get_retriever()
-    passage = None
+    passage = translated = None
+
+    if translate and language(query) != "en":
+        # Перекладає завжди основна модель бекенда: qwen3:0.6b плутає терміни
+        # («федеративне навчання» → «federal education»), і пошук іде не туди.
+        with timings.stage("translate"):
+            translated = query = translate_query(query, backend=backend)
 
     with timings.stage("encode"):
         q_vec = retriever.encode([query], "query")
@@ -106,7 +136,7 @@ def retrieve(query: str, k: int = 5, hyde: bool = False, use_rerank: bool = Fals
         with timings.stage("rerank"):
             hits = rerank(query, hits, k)
 
-    return hits, {"relevance": float(relevance), "hyde_passage": passage}
+    return hits, {"relevance": float(relevance), "hyde_passage": passage, "search_query": translated}
 
 
 def thresholds_path() -> Path:

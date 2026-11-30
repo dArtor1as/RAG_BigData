@@ -88,7 +88,8 @@ class Answer(unittest.TestCase):
 
     def test_low_score_refuses_without_calling_llm(self):
         llm = mock.Mock()
-        with mock.patch.object(generator, "generate", llm):
+        with mock.patch.object(query, "generate", return_value="What is the best temperature for baking bread?"), \
+                mock.patch.object(generator, "generate", llm):
             result = generator.answer("Яка найкраща температура для випікання хліба?", backend="ollama",
                                       model="m", thresholds={"low": 0.99, "high": 0.99})
         llm.assert_not_called()
@@ -112,6 +113,40 @@ class Answer(unittest.TestCase):
                                           model="m", thresholds=self.thresholds)
             self.assertTrue(result["refused"], reply)
             self.assertEqual(result["refusal_reason"], "llm")
+
+    def test_non_english_question_searched_by_translation(self):
+        question = "Як сенсорні вузли економлять заряд батареї?"
+        translation = "How do sensor nodes save battery energy?"
+        with mock.patch.object(query, "generate", return_value=translation), \
+                mock.patch.object(generator, "generate", return_value="Вузли передають дані по черзі [1].") as llm:
+            result = generator.answer(question, backend="ollama", model="m", thresholds=self.thresholds)
+        self.assertEqual(result["search_query"], translation)
+        self.assertEqual(result["sources"][0]["arxiv_id"], "0704.0001")
+        expected = float(bow([translation])[0] @ bow([DOCS[0]["text"]])[0])
+        self.assertAlmostEqual(result["relevance"], expected, places=5)
+        self.assertIn(f"Question: {question}", llm.call_args.args[0])
+        self.assertFalse(result["citations_checked"])
+        self.assertEqual(result["claims"], [])
+
+    def test_english_question_is_not_translated(self):
+        with mock.patch.object(query, "generate") as translate, \
+                mock.patch.object(generator, "generate", return_value="Nodes share relaying [1]."):
+            result = generator.answer("How do sensor nodes save battery energy?", backend="ollama", model="m",
+                                      thresholds=self.thresholds)
+        translate.assert_not_called()
+        self.assertIsNone(result["search_query"])
+        self.assertTrue(result["citations_checked"])
+
+    def test_style_changes_length_rule_and_token_limit(self):
+        for style in ("short", "detailed"):
+            with mock.patch.object(generator, "generate", return_value="Nodes share relaying [1].") as llm:
+                result = generator.answer("How do sensor nodes save battery energy?", backend="ollama", model="m",
+                                          thresholds=self.thresholds, style=style)
+            self.assertIn(generator.STYLES[style]["rag"], llm.call_args.kwargs["system"])
+            self.assertEqual(llm.call_args.kwargs["max_tokens"], generator.STYLES[style]["max_tokens"])
+            self.assertEqual(result["config"]["style"], style)
+        with self.assertRaises(ValueError):
+            generator.answer("How do sensor nodes save battery energy?", style="poem")
 
     def test_without_rag_no_sources(self):
         with mock.patch.object(generator, "generate", return_value="Plain answer.") as llm:

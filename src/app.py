@@ -52,7 +52,13 @@ with st.sidebar:
     models = ["qwen3:4b-instruct", "qwen3:0.6b"] if backend == "ollama" else [DEFAULT_MODELS["gemini"], "gemini-2.5-flash-lite"]
     model = st.selectbox("Модель", models)
     k = st.slider("Кількість джерел k", 1, 10, 5)
+    style = st.radio("Формат відповіді", ["short", "detailed"], horizontal=True,
+                     format_func={"short": "Коротко", "detailed": "Детально"}.get,
+                     help="Коротко — 2-6 речень. Детально — 6-10 речень з описом кожного джерела; "
+                          "генерація приблизно вдвічі довша.")
     use_rag = st.toggle("RAG (пошук у корпусі)", value=True)
+    translate = st.toggle("Перекладати питання англійською для пошуку", value=True, disabled=not use_rag,
+                          help="Енкодер і reranker розуміють лише англійську. Відповідь все одно буде мовою питання.")
     hyde = st.toggle("HyDE", value=False, disabled=not use_rag)
     rerank = st.toggle("Reranker (cross-encoder)", value=False, disabled=not use_rag)
     refuse = st.toggle("Відмова за порогом", value=True, disabled=not use_rag)
@@ -70,10 +76,14 @@ if st.button("Запитати", type="primary", disabled=not query.strip()):
     with st.spinner("Шукаю і генерую відповідь…"):
         try:
             result = answer(query, k=k, model=model, use_rag=use_rag, hyde=hyde, rerank=rerank,
-                            backend=backend, refuse=refuse, thresholds={"low": low, "high": high})
+                            backend=backend, refuse=refuse, thresholds={"low": low, "high": high},
+                            translate=translate, style=style)
         except Exception as error:  # показуємо помилку в інтерфейсі замість падіння сторінки
             st.error(f"{type(error).__name__}: {error}")
             st.stop()
+
+    if result["search_query"]:
+        st.caption(f"Пошук за перекладом: «{result['search_query']}»")
 
     if result["refused"]:
         st.warning(result["answer"])
@@ -95,6 +105,9 @@ if st.button("Запитати", type="primary", disabled=not query.strip()):
         if result["supported_ratio"] is not None:
             st.caption(f"Підтверджено джерелами: {result['supported_ratio']:.0%} речень. "
                        "Підкреслені пунктиром речення не підтверджені.")
+        elif use_rag and not result["citations_checked"]:
+            st.caption("Перевірка цитат працює лише для англійських відповідей: енкодер не зіставляє "
+                       "українське речення з англійською анотацією.")
         if unsupported:
             with st.expander(f"Непідтверджені речення ({len(unsupported)})"):
                 for c in unsupported:
