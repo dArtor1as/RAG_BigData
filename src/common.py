@@ -1,4 +1,5 @@
 """Shared paths, fixed encoder revisions, and small file helpers."""
+import csv
 import hashlib
 import json
 import os
@@ -40,6 +41,26 @@ def write_json(path, value):
         json.dump(value, file, indent=2, ensure_ascii=False, allow_nan=False)
         file.write("\n")
     os.replace(file.name, path)
+
+
+def write_csv(path, rows):
+    path = Path(path)
+    with tempfile.NamedTemporaryFile("w", dir=path.parent, delete=False, encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    os.replace(file.name, path)
+
+
+def read_questions(path):
+    """JSON array of {"question": ..., "arxiv_id": ...}; arxiv_id is absent for off-topic questions."""
+    rows = read_json(path)
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("The questions file must be a nonempty JSON array.")
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict) or not isinstance(row.get("question"), str) or not row["question"].strip():
+            raise ValueError(f"Question {i + 1} needs a nonempty 'question' string.")
+    return rows
 
 
 def sha256(path):

@@ -1,30 +1,17 @@
 """Choose between encoders using labeled questions and exact Flat retrieval."""
 import argparse
-import csv
-import os
-from tempfile import NamedTemporaryFile
 from contextlib import closing
 from pathlib import Path
 
 import faiss
 import numpy as np
 
-from .build_index import build
-from .common import (DEFAULT_QUESTIONS, DEFAULT_WORK, MODELS, SAMPLE, encode_texts, load_encoder,
-                     positive, read_json, sha256, write_json)
-from .corpus import catalog_info, connect_catalog, prepare_catalog
-from .embed import embed
-from .retriever import open_index
-
-
-def read_questions(path):
-    rows = read_json(path)
-    if not isinstance(rows, list) or not rows:
-        raise ValueError("The questions file must be a nonempty JSON array.")
-    for i, row in enumerate(rows):
-        if not isinstance(row, dict) or not isinstance(row.get("question"), str) or not row["question"].strip():
-            raise ValueError(f"Question {i + 1} needs a nonempty 'question' string.")
-    return rows
+from ..build_index import build
+from ..common import (DEFAULT_QUESTIONS, DEFAULT_WORK, MODELS, SAMPLE, encode_texts, load_encoder,
+                      positive, read_questions, sha256, write_csv, write_json)
+from ..corpus import catalog_info, connect_catalog, prepare_catalog
+from ..embed import embed
+from ..retriever import open_index
 
 
 def gold_row_ids(work, questions):
@@ -39,14 +26,6 @@ def gold_row_ids(work, questions):
                 raise ValueError(f"Gold arxiv_id {arxiv_id!r} is missing from this corpus. Use matching data and questions.")
             ids.append(match[0])
     return ids
-
-
-def write_csv(path, rows):
-    with NamedTemporaryFile("w", dir=path.parent, delete=False, encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    os.replace(file.name, path)
 
 
 def compare(data, work, questions, models=("minilm", "bge"), device="cpu", batch_size=32,

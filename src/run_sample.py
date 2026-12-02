@@ -2,10 +2,10 @@
 import argparse
 from pathlib import Path
 
-from .benchmark import benchmark
 from .build_index import build
 from .common import DEFAULT_QUESTIONS, DEFAULT_WORK, SAMPLE
-from .compare_models import compare
+from .evaluation.benchmark import benchmark
+from .evaluation.compare_models import compare
 from .retriever import Retriever
 
 

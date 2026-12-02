@@ -1,22 +1,18 @@
 """Покращення пошуку на рівні запиту: переклад, HyDE, reranker і дворівневий поріг відмови.
 
 Кожне покращення вмикається прапорцем, щоб можна було виміряти його внесок окремо.
-
-Калібрування порогів (вибірка і повний корпус відповідно):
-    python -m src.query --calibrate
-    python -m src.query --calibrate --inside eval/sample_dev.json eval/dev_full.json
+Пороги підбирає python -m src.evaluation.calibrate.
 """
-import argparse
-import json
 import re
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 
+from .common import read_json
 from .llm import generate
-from .profiling import Timings
 from .retriever import get_retriever
+from .timings import Timings
 
 RERANKER = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 RERANK_CANDIDATES = 50
@@ -24,8 +20,6 @@ RERANK_CANDIDATES = 50
 # нижче low — відмова без LLM, між low і high — відповідь із попередженням.
 # Оцінка cross-encoder для цього не годиться: для правильної статті вона буває −9…−10.
 DEFAULT_THRESHOLDS = {"low": 0.60, "high": 0.70}
-LOW_MARGIN = 0.03  # запас нижнього порогу під найслабшим питанням з корпусу
-HIGH_PERCENTILE = 95  # верхній поріг: вище нього лише 5% питань поза корпусом
 
 HYDE_SYSTEM = ("You write abstracts of computer science research papers. "
                "Reply with the abstract text only, in English, 4-6 sentences, no title.")
@@ -146,7 +140,7 @@ def thresholds_path() -> Path:
 def load_thresholds() -> dict:
     path = thresholds_path()
     if path.is_file():
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = read_json(path)
         return {"low": data["low"], "high": data["high"]}
     return dict(DEFAULT_THRESHOLDS)
 
@@ -157,51 +151,3 @@ def confidence(relevance: float, thresholds: dict | None = None) -> str:
     if relevance < t["low"]:
         return "low"
     return "uncertain" if relevance < t["high"] else "high"
-
-
-def _questions(path) -> list[str]:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    return [item["question"] if isinstance(item, dict) else item for item in data]
-
-
-def calibrate(inside_files: list[Path], outside_file: Path, write: bool = True) -> dict:
-    """Нижній поріг не відкидає жодного питання з корпусу (із запасом LOW_MARGIN),
-    верхній відсікає HIGH_PERCENTILE% питань поза корпусом."""
-    inside = [q for f in inside_files for q in _questions(f)]
-    outside = _questions(outside_file)
-    rel_in = np.array([retrieve(q, k=1)[1]["relevance"] for q in inside])
-    rel_out = np.array([retrieve(q, k=1)[1]["relevance"] for q in outside])
-    low = round(float(rel_in.min()) - LOW_MARGIN, 3)
-    high = round(max(float(np.percentile(rel_out, HIGH_PERCENTILE)), low), 3)
-    zones = {name: {"refused": float(np.mean(v < low)), "uncertain": float(np.mean((v >= low) & (v < high))),
-                    "confident": float(np.mean(v >= high))} for name, v in (("inside", rel_in), ("outside", rel_out))}
-    report = {"low": low, "high": high, "zones": zones,
-              "inside_files": [str(f) for f in inside_files], "outside_file": str(outside_file),
-              "relevance_inside": [round(float(v), 4) for v in rel_in],
-              "relevance_outside": [round(float(v), 4) for v in rel_out]}
-    print(f"в корпусі ({len(inside)}): min={rel_in.min():.3f} median={np.median(rel_in):.3f} | "
-          f"поза корпусом ({len(outside)}): max={rel_out.max():.3f} median={np.median(rel_out):.3f}")
-    print(f"пороги: low={low:.3f}, high={high:.3f}")
-    for name, label in (("inside", "в корпусі"), ("outside", "поза корпусом")):
-        z = zones[name]
-        print(f"  {label:14} відмова {z['refused']:.0%} | попередження {z['uncertain']:.0%} | впевнено {z['confident']:.0%}")
-    if write:
-        thresholds_path().write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"Збережено: {thresholds_path()}")
-    return report
-
-
-def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--calibrate", action="store_true", help="підібрати пороги відмови")
-    p.add_argument("--inside", type=Path, nargs="+", default=[Path("eval/sample_dev.json")])
-    p.add_argument("--outside", type=Path, default=Path("eval/offtopic.json"))
-    p.add_argument("--dry-run", action="store_true", help="не записувати thresholds.json")
-    args = p.parse_args()
-    if not args.calibrate:
-        p.error("наразі підтримується лише --calibrate")
-    calibrate(args.inside, args.outside, write=not args.dry_run)
-
-
-if __name__ == "__main__":
-    main()

@@ -8,6 +8,12 @@ RAG-система інтелектуального пошуку по анота
 - [Student 2 — embeddings and index](#student-2--embeddings-and-index)
 - [Студент 3 — запит і генерація](#студент-3--запит-і-генерація)
 
+Структура коду:
+
+- `src/` — робоча система: підготовка даних і індексів (`prepare_data`, `corpus`, `embed`, `build_index`), пайплайн запиту (`retriever`, `query`, `generator`, `citations`, `llm`, `timings`) та інтерфейси (`cli`, `app`);
+- `src/evaluation/` — скрипти, які лише міряють чи калібрують систему і для її роботи не потрібні: вибір моделі (`compare_models`), порівняння індексів (`benchmark`), профілювання, режими пошуку, dev-питання, калібрування порогів;
+- `eval/` — файли з питаннями, `results/` — виміри (`sample/` — вибірка, `full/` — повний корпус).
+
 Великі файли (повний Parquet, `.npy`, індекси, повний `catalog.sqlite`) у git не комітимо, вони лежать на Google Диску:
 
 - корпус після Spark: [rag-arxiv/data](https://drive.google.com/drive/folders/1UIKPv4BlmjIRcoqzPf2z3tS_hA48XqxL?usp=sharing);
@@ -91,7 +97,7 @@ An example development record preserves leading zeros in the arXiv identifier.
 **Encoder selection.** The following command uses the packaged sample if the labels come from it. Change `--data` to the corresponding development Parquet file or directory when needed. A new experiment has its own `--work` directory.
 
 ```bash
-python -m src.compare_models --data data/sample_1k.parquet --work artifacts/selection --questions eval/questions_dev.json --models minilm bge
+python -m src.evaluation.compare_models --data data/sample_1k.parquet --work artifacts/selection --questions eval/questions_dev.json --models minilm bge
 ```
 
 **GPU encoding.** The notebook runs the equivalent of the command below. In this example BGE won model selection. Use the model recorded in the team's `selection.json`.
@@ -104,7 +110,7 @@ python -m src.embed --data /path/to/clean_parquet --work artifacts/full --model 
 
 ```bash
 python -m src.build_index --work artifacts/full --threads 4
-python -m src.benchmark --work artifacts/full --questions eval/questions.json --threads 1 --repeats 10
+python -m src.evaluation.benchmark --work artifacts/full --questions eval/questions.json --threads 1 --repeats 10
 python -m src.retriever --work artifacts/full "How can neighboring sensors conserve battery power?" -k 5
 ```
 
@@ -193,11 +199,11 @@ Gemini замість Ollama: `$env:GEMINI_API_KEY = "..."` і `--backend gemini
 
     Оцінку reranker'а для порогу не використовуємо: на наукових перефразуваннях вона буває дуже низькою (−9…−10) навіть для правильної статті.
 
-  Пороги підбирає `python -m src.query --calibrate` (для повного корпусу додайте `--inside eval/sample_dev.json eval/dev_full.json`). `low` — найменша схожість серед питань з корпусу мінус 0.03, тобто жодне таке питання не відкидається. `high` — 95-й перцентиль питань поза корпусом (`eval/offtopic.json`, 49 штук). Результат зберігається в `<RAG_WORK>/thresholds.json`.
-- **`src/dev_questions.py`** — `python -m src.dev_questions --n 100` бере випадкові статті корпусу, і LLM пише до кожної пошукове питання своїми словами (`eval/dev_full.json`). Це набір для калібрування; фінальне оцінювання — на питаннях студента 4.
-- **`src/eval_modes.py`** — `python -m src.eval_modes --questions eval/sample_dev.json eval/dev_full.json --out results/full` для кожного питання знаходить місце цільової статті серед 50 кандидатів у чотирьох режимах пошуку. Пише `eval_modes.csv` (по питаннях) і `eval_modes.md` (підсумок).
+  Пороги підбирає `python -m src.evaluation.calibrate` (для повного корпусу додайте `--inside eval/sample_dev.json eval/dev_full.json`). `low` — найменша схожість серед питань з корпусу мінус 0.03, тобто жодне таке питання не відкидається. `high` — 95-й перцентиль питань поза корпусом (`eval/offtopic.json`, 49 штук). Результат зберігається в `<RAG_WORK>/thresholds.json`.
+- **`src/evaluation/dev_questions.py`** — `python -m src.evaluation.dev_questions --n 100` бере випадкові статті корпусу, і LLM пише до кожної пошукове питання своїми словами (`eval/dev_full.json`). Це набір для калібрування; фінальне оцінювання — на питаннях студента 4.
+- **`src/evaluation/eval_modes.py`** — `python -m src.evaluation.eval_modes --questions eval/sample_dev.json eval/dev_full.json --out results/full` для кожного питання знаходить місце цільової статті серед 50 кандидатів у чотирьох режимах пошуку. Пише `eval_modes.csv` (по питаннях) і `eval_modes.md` (підсумок).
 - **`src/citations.py`** — `verify_citations()`: ділить відповідь на речення і рахує косинус кожного речення з процитованою анотацією (енкодер BGE). Статуси: `ok`, `no_citation`, `bad_index`, `low_similarity`.
-- **`src/profiling.py`** — час кожного етапу (`hyde`, `encode`, `search`, `rerank`, `llm`, `verify`). `python -m src.profiling --limit 10` записує `results/profiling.csv` і `results/profiling.md`.
+- **`src/evaluation/profiling.py`** — час кожного етапу (`hyde`, `encode`, `search`, `rerank`, `llm`, `verify`); самі заміри робить `src/timings.py` всередині `answer()`. `python -m src.evaluation.profiling --limit 10` записує `results/sample/profiling.csv` і `results/sample/profiling.md`.
 - **`src/cli.py`**, **`src/app.py`** — консоль і Streamlit:
   - перемикачі моделі, k, RAG, перекладу, HyDE, reranker і порогу;
   - джерела зі score і посиланням на arXiv;
@@ -221,7 +227,7 @@ Gemini замість Ollama: `$env:GEMINI_API_KEY = "..."` і `--backend gemini
 
 **Моделі.** `qwen3:4b-instruct` ставить посилання після кожного твердження. `qwen3:0.6b` часто ставить одне посилання в кінці або пише «the answer is [1]», тож частка підтверджених речень у неї нижча.
 
-**Профілювання** (10 питань, k=5, RTX 3050 Laptop 4 ГБ, середні секунди на питання; повна таблиця — `results/profiling.md`):
+**Профілювання** (10 питань, k=5, RTX 3050 Laptop 4 ГБ, середні секунди на питання; повна таблиця — `results/sample/profiling.md`):
 
 | Модель | Конфігурація | HyDE | Reranker | LLM | Разом |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -236,7 +242,7 @@ Gemini замість Ollama: `$env:GEMINI_API_KEY = "..."` і `--backend gemini
 
 ### Результати на повному корпусі (1 058 983 статті, HNSW)
 
-Попередня оцінка пошуку (офіційні метрики — у студента 4): місце цільової статті для 18 ручних питань студента 2 і 100 синтетичних (`src/dev_questions.py`). Місця по кожному питанню — у [`results/full/eval_modes.csv`](results/full/eval_modes.csv); порожня клітинка означає, що статті немає серед 50 кандидатів.
+Попередня оцінка пошуку (офіційні метрики — у студента 4): місце цільової статті для 18 ручних питань студента 2 і 100 синтетичних (`src/evaluation/dev_questions.py`). Місця по кожному питанню — у [`results/full/eval_modes.csv`](results/full/eval_modes.csv); порожня клітинка означає, що статті немає серед 50 кандидатів.
 
 | Пошук | Ручні 18: R@1 | Ручні 18: R@5 | Синтетичні 100: R@1 | Синтетичні 100: R@5 | Разом MRR@5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -261,12 +267,12 @@ Reranker допомагає на обох наборах. HyDE помітний 
 
 **Відмова: поріг + LLM.** Серед мільйона CS-статей майже на будь-яку тему знаходиться дотична стаття: на питання про мРНК-вакцини — стаття про дизайн мРНК (0.75), про правила крикету — щось про крикет (0.75). Тому одного порогу мало, і рішення приймається у два кроки.
 
-Пороги для повного корпусу (`results/full/thresholds.json`) підібрані на 118 питаннях з корпусу (18 ручних і 100 синтетичних) і 49 поза ним: `low` = 0.666, `high` = 0.741.
+Пороги для повного корпусу (`results/full/thresholds.json`) підібрані на 118 питаннях з корпусу (18 ручних і 100 синтетичних) і 49 поза ним: `low` = 0.666, `high` = 0.741. Українські питання калібрувались уже з перекладом, як вони йдуть у пошук у роботі. До перекладу BGE зіставляв кирилицю зі статтями про українську мову, і схожість чотирьох з шести українських питань поза корпусом була завищена на 0.02–0.04. Пороги від цього не змінились.
 
 | | Нижче `low` | Між порогами | Вище `high` |
 | --- | ---: | ---: | ---: |
 | питання з корпусу | 0% | 3% | 97% |
-| питання поза корпусом | 67% | 27% | 6% |
+| питання поза корпусом | 65% | 29% | 6% |
 
 Що питання, які пройшли поріг, отримують у підсумку (4B, без reranker'а):
 

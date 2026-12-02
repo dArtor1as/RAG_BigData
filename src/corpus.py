@@ -13,6 +13,12 @@ REQUIRED = {"row_id", "arxiv_id", "title", "abstract", "categories", "year", "te
 USED = ["row_id", "arxiv_id", "title", "text"]
 
 
+def abstract_of(paper):
+    """The text column is "title. abstract" (see prepare_data.py); return the abstract alone."""
+    text, title = paper["text"], paper["title"]
+    return text[len(title):].lstrip(". ") if text.startswith(title) else text
+
+
 def connect_catalog(work):
     path = (Path(work) / "catalog.sqlite").resolve()
     return sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
