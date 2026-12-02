@@ -13,11 +13,10 @@ import faiss
 import numpy as np
 import psutil
 
-from .common import (DEFAULT_QUESTIONS, DEFAULT_WORK, INDEXES, MODELS, encode_texts, load_encoder,
-                     positive, read_json, selected_model, sha256, write_json)
-from .compare_models import read_questions, write_csv
-from .corpus import catalog_info
-from .retriever import index_file
+from ..common import (DEFAULT_QUESTIONS, DEFAULT_WORK, INDEXES, MODELS, encode_texts, load_encoder,
+                      positive, read_json, read_questions, selected_model, sha256, write_csv, write_json)
+from ..corpus import catalog_info
+from ..retriever import index_file
 
 MIB = 1024 ** 2
 

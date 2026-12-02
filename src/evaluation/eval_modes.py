@@ -1,19 +1,18 @@
 """Порівняння режимів пошуку: на якому місці опиняється стаття, з якої зроблено питання.
 
-    python -m src.eval_modes --questions eval/sample_dev.json eval/dev_full.json --out results/full
+    python -m src.evaluation.eval_modes --questions eval/sample_dev.json eval/dev_full.json --out results/full
 
 Для кожного питання рахує місце цільової статті серед 50 кандидатів у чотирьох режимах
 (base, +rerank, +hyde, +hyde+rerank). Порожнє місце означає, що статті немає в топ-50.
 Пише eval_modes.csv (по питаннях) і eval_modes.md (підсумок: Recall@1, Recall@5, MRR@5).
 """
 import argparse
-import csv
-import json
 from pathlib import Path
 
-from .llm import default_backend, default_model
-from .query import RERANK_CANDIDATES, hyde_passage, hyde_vector, rerank
-from .retriever import get_retriever
+from ..common import DEFAULT_QUESTIONS, ROOT, read_questions, write_csv
+from ..llm import default_backend, default_model
+from ..query import RERANK_CANDIDATES, hyde_passage, hyde_vector, rerank
+from ..retriever import get_retriever
 
 MODES = ("base", "rerank", "hyde", "hyde_rerank")
 
@@ -54,27 +53,24 @@ def summary(rows: list[dict]) -> list[dict]:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--questions", type=Path, nargs="+", default=[Path("eval/sample_dev.json")])
+    p.add_argument("--questions", type=Path, nargs="+", default=[DEFAULT_QUESTIONS])
     p.add_argument("--model", default=None)
     p.add_argument("--backend", default=None)
-    p.add_argument("--out", type=Path, default=Path("results"))
+    p.add_argument("--out", type=Path, default=ROOT / "results" / "sample")
     args = p.parse_args()
     backend = args.backend or default_backend()
     model = args.model or default_model(backend)
 
     rows = []
     for path in args.questions:
-        for item in json.loads(path.read_text(encoding="utf-8")):
+        for item in read_questions(path):
             row = {"source": path.name, "question": item["question"], "arxiv_id": item["arxiv_id"],
                    **ranks_for(item["question"], item["arxiv_id"], model, backend)}
             rows.append(row)
             print(f"{len(rows):3} " + " ".join(f"{m}={row[m] or '-'}" for m in MODES), flush=True)
 
     args.out.mkdir(parents=True, exist_ok=True)
-    with open(args.out / "eval_modes.csv", "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["source", "question", "arxiv_id", "relevance", *MODES])
-        writer.writeheader()
-        writer.writerows(rows)
+    write_csv(args.out / "eval_modes.csv", rows)
 
     n = len(rows)
     lines = [f"Місце цільової статті, {n} питань ({', '.join(p.name for p in args.questions)}), "

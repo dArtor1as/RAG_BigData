@@ -14,8 +14,9 @@ import re
 from functools import partial
 
 from .citations import supported_ratio, verify_citations
+from .corpus import abstract_of
 from .llm import default_backend, default_model, generate
-from .profiling import Timings
+from .timings import Timings
 from .query import confidence, language, load_thresholds, retrieve
 from .retriever import get_retriever
 
@@ -54,8 +55,7 @@ REFUSAL = {
 def build_context(sources: list[dict]) -> str:
     blocks = []
     for n, s in enumerate(sources, 1):
-        # text = «назва. анотація» (так його зібрав prepare_data.py), назву показуємо окремо.
-        abstract = s["text"][len(s["title"]):].lstrip(". ") if s["text"].startswith(s["title"]) else s["text"]
+        abstract = abstract_of(s)
         if len(abstract) > MAX_SOURCE_CHARS:
             abstract = abstract[:MAX_SOURCE_CHARS] + "…"
         blocks.append(f"Source [{n}]\nTitle: {s['title']}\nAbstract: {abstract}")
