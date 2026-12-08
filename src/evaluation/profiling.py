@@ -12,7 +12,6 @@ from pathlib import Path
 
 from ..common import DEFAULT_QUESTIONS, ROOT, read_questions, write_csv
 from ..generator import answer
-from ..llm import default_backend
 
 STAGES = ("hyde", "encode", "search", "rerank", "llm", "verify")
 CONFIGS = {
@@ -23,17 +22,16 @@ CONFIGS = {
 }
 
 
-def run(questions, models, configs, k, backend, out_dir):
-    backend = backend or default_backend()
+def run(questions, models, configs, k, out_dir):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for model in models:
         # Прогрів: перший виклик завантажує енкодер, reranker і модель у пам'ять.
-        answer(questions[0], k=k, model=model, backend=backend, hyde=True, rerank=True)
+        answer(questions[0], k=k, model=model, hyde=True, rerank=True)
         for name in configs:
             for q in questions:
-                result = answer(q, k=k, model=model, backend=backend, **CONFIGS[name])
+                result = answer(q, k=k, model=model, **CONFIGS[name])
                 t = result["timings"]
                 rows.append({"model": model, "config": name, "question": q,
                              **{s: round(t.get(s, 0.0), 4) for s in STAGES},
@@ -41,7 +39,7 @@ def run(questions, models, configs, k, backend, out_dir):
                 print(f"{model:12} {name:13} {rows[-1]['total']:6.2f} с  {q[:60]}", flush=True)
 
     write_csv(out_dir / "profiling.csv", rows)
-    lines = [f"# Профілювання етапів запиту ({len(questions)} питань, k={k}, бекенд {backend})", "",
+    lines = [f"# Профілювання етапів запиту ({len(questions)} питань, k={k})", "",
              "Середній час на одне питання, секунди. Прогрівочний запуск не враховано.", "",
              "| Модель | Конфігурація | " + " | ".join(STAGES) + " | Разом |",
              "| --- | --- | " + " | ".join("---:" for _ in STAGES) + " | ---: |"]
@@ -60,12 +58,11 @@ def main():
     p.add_argument("--limit", type=int, default=10)
     p.add_argument("--models", nargs="+", default=["qwen3:0.6b", "qwen3:4b-instruct"])
     p.add_argument("--configs", nargs="+", choices=CONFIGS, default=list(CONFIGS))
-    p.add_argument("--backend", default=None)
     p.add_argument("-k", type=int, default=5)
     p.add_argument("--out", type=Path, default=ROOT / "results" / "sample")
     args = p.parse_args()
     questions = [item["question"] for item in read_questions(args.questions)][:args.limit]
-    run(questions, args.models, args.configs, args.k, args.backend, args.out)
+    run(questions, args.models, args.configs, args.k, args.out)
 
 
 if __name__ == "__main__":

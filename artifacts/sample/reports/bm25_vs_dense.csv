@@ -1,0 +1,3 @@
+method,model,papers,questions,recall_at_1,recall_at_5,recall_at_10,mrr
+BM25,SQLite FTS5,1000,18,0.6111111111111112,1.0,1.0,0.7472222222222222
+Dense,bge,1000,18,0.8333333333333334,1.0,1.0,0.9166666666666666
