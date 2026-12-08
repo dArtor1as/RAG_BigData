@@ -102,7 +102,7 @@ def retrieve(
     passage = translated = None
 
     if translate and language(query) != "en":
-        # Перекладає завжди основна модель бекенда: qwen3:0.6b плутає терміни
+        # Перекладає завжди основна модель: qwen3:0.6b плутає терміни
         # («федеративне навчання» → «federal education»), і пошук іде не туди.
         with timings.stage("translate"):
             translated = query = translate_query(query)

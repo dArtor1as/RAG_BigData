@@ -27,12 +27,6 @@ def _ollama_client():
     return ollama.Client(host=os.environ.get("OLLAMA_HOST"))
 
 
-@lru_cache(maxsize=1)
-def _ollama_client():
-    import ollama
-    return ollama.Client(host=os.environ.get("OLLAMA_HOST"))
-
-
 def generate(
         prompt: str, 
         system: str | None = None, 

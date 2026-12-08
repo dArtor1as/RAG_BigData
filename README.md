@@ -182,14 +182,14 @@ Copy-Item results/full/thresholds.json artifacts/full/thresholds.json
 
 Ембедінги (`bge/embeddings/*.npy`) для запитів не потрібні: HNSW-індекс уже містить усі вектори. Індекс займає ~2 ГБ RAM і завантажується ~11 с при першому запиті. Пороги відмови для повного корпусу лежать у `results/full/thresholds.json`; без цього файлу беруться значення за замовчуванням (0.60 / 0.70), а для повного корпусу вони занизькі.
 
-Gemini замість Ollama: `$env:GEMINI_API_KEY = "..."` і `--backend gemini` (або перемикач у Streamlit). Ключ не комітимо.
+LLM працює лише локально через Ollama. Модель за замовчуванням задає змінна `RAG_LLM`, адресу сервера Ollama — `OLLAMA_HOST`.
 
 ### Модулі
 
-- **`src/generator.py`** — `answer(query, k, model, use_rag, hyde, rerank, backend)` повертає `{"answer", "sources", ...}`. Джерела нумеруються `[1]…[k]`; LLM відповідає лише за ними, мовою питання, з посиланнями, або повертає `NOT_FOUND`. Додаткові ключі: `refused`, `refusal_reason`, `claims`, `supported_ratio`, `timings`, `hyde_passage`. Параметр `style`: `short` (2–6 речень, за замовчуванням) або `detailed` (6–10 речень з описом кожного джерела); у CLI — `--style detailed`, у Streamlit — перемикач «Формат відповіді». Це спільна точка входу для CLI, Streamlit і веб-сервісу.
-- **`src/llm.py`** — `generate(prompt, system, model, backend)`: Ollama (`qwen3:4b-instruct`, `qwen3:0.6b` з вимкненим режимом міркувань) або Gemini. Ту саму функцію можна використати для LLM-судді.
+- **`src/generator.py`** — `answer(query, k, model, use_rag, hyde, rerank)` повертає `{"answer", "sources", ...}`. Джерела нумеруються `[1]…[k]`; LLM відповідає лише за ними, мовою питання, з посиланнями, або повертає `NOT_FOUND`. Додаткові ключі: `refused`, `refusal_reason`, `claims`, `supported_ratio`, `timings`, `hyde_passage`. Параметр `style`: `short` (2–6 речень, за замовчуванням) або `detailed` (6–10 речень з описом кожного джерела); у CLI — `--style detailed`, у Streamlit — перемикач «Формат відповіді». Це спільна точка входу для CLI, Streamlit і веб-сервісу.
+- **`src/llm.py`** — `generate(prompt, system, model)`: локальна Ollama (`qwen3:4b-instruct`, `qwen3:0.6b` з вимкненим режимом міркувань). Ту саму функцію можна використати для LLM-судді.
 - **`src/query.py`** — `retrieve(query, k, hyde, use_rerank, translate)`:
-  - **переклад питання**: неанглійське питання (кирилиця) спершу перекладає англійською основна модель бекенда, і далі пошук, поріг і reranker працюють з перекладом. Відповідь LLM пише мовою питання. Вимикається `translate=False` або `--no-translate`;
+  - **переклад питання**: неанглійське питання (кирилиця) спершу перекладає англійською основна модель (`qwen3:4b-instruct`), і далі пошук, поріг і reranker працюють з перекладом. Відповідь LLM пише мовою питання. Вимикається `translate=False` або `--no-translate`;
   - **HyDE** (Gao et al., 2022): LLM пише гіпотетичну анотацію, і пошук іде за середнім вектором анотації та питання;
   - **reranker** `cross-encoder/ms-marco-MiniLM-L-6-v2` переоцінює топ-50 і лишає топ-k;
   - **дворівневий поріг** за косинусом питання з найкращою анотацією:

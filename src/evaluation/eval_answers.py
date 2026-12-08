@@ -16,7 +16,6 @@ from pathlib import Path
 from ..citations import parse_citations
 from ..common import DEFAULT_QUESTIONS, ROOT, read_questions, write_csv
 from ..generator import answer
-from ..llm import default_backend
 
 CONFIGS = {
     "4b": {"model": "qwen3:4b-instruct", "rerank": False},
@@ -26,8 +25,8 @@ CONFIGS = {
 STATUSES = ("ok", "low_similarity", "no_citation", "bad_index")
 
 
-def evaluate(question: str, gold: str | None, config: dict, k: int, backend: str) -> dict:
-    result = answer(question, k=k, backend=backend, **config)
+def evaluate(question: str, gold: str | None, config: dict, k: int) -> dict:
+    result = answer(question, k=k, **config)
     ids = [s["arxiv_id"] for s in result["sources"]]
     gold_rank = ids.index(gold) + 1 if gold in ids else None
     cited = [] if result["refused"] else parse_citations(result["answer"])
@@ -96,28 +95,26 @@ def main():
     p.add_argument("--outside", type=Path, default=ROOT / "eval" / "offtopic.json")
     p.add_argument("--configs", nargs="+", choices=CONFIGS, default=list(CONFIGS))
     p.add_argument("--limit", type=int, default=None, help="лише перші N питань з кожного файлу")
-    p.add_argument("--backend", default=None)
     p.add_argument("-k", type=int, default=5)
     p.add_argument("--out", type=Path, default=ROOT / "results" / "sample")
     args = p.parse_args()
-    backend = args.backend or default_backend()
 
     questions = [("inside", item) for f in args.inside for item in read_questions(f)[:args.limit]]
     questions += [("outside", item) for item in read_questions(args.outside)[:args.limit]]
     args.out.mkdir(parents=True, exist_ok=True)
     rows = []
     for name in args.configs:
-        answer(questions[0][1]["question"], k=args.k, backend=backend, **CONFIGS[name])  # прогрів моделей
+        answer(questions[0][1]["question"], k=args.k, **CONFIGS[name])  # прогрів моделей
         for i, (kind, item) in enumerate(questions, 1):
             row = {"config": name, "set": kind, "question": item["question"], "arxiv_id": item.get("arxiv_id", ""),
-                   **evaluate(item["question"], item.get("arxiv_id"), CONFIGS[name], args.k, backend)}
+                   **evaluate(item["question"], item.get("arxiv_id"), CONFIGS[name], args.k)}
             rows.append(row)
             state = row["refusal_reason"] or ("cited" if row["gold_cited"] else "answered")
             print(f"{name:12} {i:3}/{len(questions)} {kind:7} {state:10} {row['seconds']:5.1f} с", flush=True)
         write_csv(args.out / "answers.csv", rows)  # зберігаємо після кожної конфігурації
 
     done = list(dict.fromkeys(r["config"] for r in rows))
-    lines = [f"# Оцінка відповідей (k={args.k}, бекенд {backend})", ""] + summary(rows, done)
+    lines = [f"# Оцінка відповідей (k={args.k}, Ollama)", ""] + summary(rows, done)
     (args.out / "answers.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
