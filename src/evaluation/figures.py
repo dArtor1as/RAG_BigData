@@ -7,6 +7,9 @@
 07_thresholds.png     — схожість питань з корпусу і поза ним та два пороги відмови (thresholds.json)
 08_indexes.png        — швидкість і точність Flat / HNSW / IVF-PQ на мільйоні статей (index_benchmark.csv)
 09_answers.png        — що система робить з питаннями з корпусу і поза ним (answers.csv), якщо файл є
+11_precision_at_5.png — Precision@5 для BM25 / BGE / BGE+reranker на незалежних питаннях (precision_at_5.csv)
+12_rag_vs_norag.png   — відповіді з RAG і без RAG на 30 питаннях (rag_vs_norag.csv)
+13_index_scaling.png  — час пошуку й пам'ять індексів на 10 тис. / 100 тис. / 1,06 млн статей (index_scaling.csv)
 """
 import argparse
 import csv
@@ -159,7 +162,7 @@ def answers(results: Path, out: Path) -> None:
     panels = [
         ("inside", "Питання з корпусу", [
             ("процитувала потрібну статтю", BLUE, lambda r: r["refused"] == "False" and r["gold_cited"] == "True"),
-            ("відповіла за іншими статтями", AQUA, lambda r: r["refused"] == "False" and r["gold_cited"] != "True"),
+            ("відповіла на основі інших статей", AQUA, lambda r: r["refused"] == "False" and r["gold_cited"] != "True"),
             ("відмовила", GRAY, lambda r: r["refused"] == "True")]),
         ("outside", "Питання поза корпусом", [
             ("відмова за порогом", GRAY, lambda r: r["refusal_reason"] == "low_score"),
@@ -194,6 +197,97 @@ def answers(results: Path, out: Path) -> None:
     plt.close(fig)
 
 
+def precision(results: Path, out: Path) -> None:
+    rows = _read_csv(results / "precision_at_5.csv")
+    methods = [("bm25", "BM25\n(ключові слова)"), ("bge", "BGE\n(семантичний)"), ("bge+rerank", "BGE + reranker")]
+    series = [("", "про ту саму задачу", BLUE), (" (м'яко)", "хоча б на ту саму тему", LIGHT_GRAY)]
+    fig, ax = plt.subplots(figsize=(6.8, 4.2))
+    x = np.arange(len(methods))
+    width = 0.36
+    for i, (suffix, label, color) in enumerate(series):
+        means = [np.mean([float(r[m + suffix]) for r in rows]) * 100 for m, _ in methods]
+        pos = x + (i - 0.5) * width
+        ax.bar(pos, means, color=color, width=width, label=label)
+        for xi, v in zip(pos, means):
+            ax.text(xi, v + 1.5, f"{v:.0f}%", ha="center", va="bottom", fontsize=11, fontweight="bold",
+                    color=INK if i == 0 else MUTED)
+    ax.set_xticks(x, [name for _, name in methods])
+    ax.set_ylim(0, 100)
+    ax.set_ylabel("статей у топ-5, %")
+    ax.legend(loc="upper left", ncols=2, fontsize=10)
+    ax.grid(axis="y", color=LIGHT_GRAY, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.set_title(f"Precision@5 на {len(rows)} незалежних питаннях")
+    fig.savefig(out / "11_precision_at_5.png")
+    plt.close(fig)
+
+
+def rag_vs_norag(results: Path, out: Path) -> None:
+    rows = _read_csv(results / "rag_vs_norag.csv")
+    cats = [("correct", "по суті", BLUE), ("generic", "загальна, без конкретики", LIGHT_GRAY),
+            ("fabricated", "вигадані або хибні факти", ORANGE), ("refused", "відмова", GRAY)]
+    groups = [("rag", "regular", "з RAG · звичайні"), ("no_rag", "regular", "без RAG · звичайні"),
+              ("rag", "narrow", "з RAG · вузькі"), ("no_rag", "narrow", "без RAG · вузькі")]
+    fig, ax = plt.subplots(figsize=(8.5, 3.6))
+    y = np.arange(len(groups))[::-1]
+    left = np.zeros(len(groups))
+    for key, label, color in cats:
+        values = []
+        for mode, kind, _ in groups:
+            group = [r for r in rows if r["mode"] == mode and r["kind"] == kind]
+            values.append(sum(r["verdict"] == key for r in group) / len(group) * 100)
+        values = np.array(values)
+        ax.barh(y, values, left=left, color=color, label=label, edgecolor="white", linewidth=2, height=0.6)
+        for yi, lft, v in zip(y, left, values):
+            if v >= 3:  # навіть одну відповідь з 20 (5 %) підписуємо, щоб цифри сходилися з текстом
+                ax.text(lft + v / 2, yi, f"{v:.0f}%", ha="center", va="center", fontsize=9.5 if v >= 7 else 8,
+                        fontweight="bold", color=INK if color == LIGHT_GRAY else "white")
+        left += values
+    counts = {(m, k): sum(r["mode"] == m and r["kind"] == k for r in rows) for m, k, _ in groups}
+    ax.set_yticks(y, [f"{name} ({counts[(m, k)]})" for m, k, name in groups])
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax.set_title("Відповіді qwen3:4b-instruct з RAG і без RAG")
+    ax.legend(loc="upper left", ncols=len(cats), bbox_to_anchor=(0, -0.12), fontsize=9.5)
+    fig.savefig(out / "12_rag_vs_norag.png")
+    plt.close(fig)
+
+
+def index_scaling(results: Path, out: Path) -> None:
+    rows = _read_csv(results / "index_scaling.csv")
+    styles = {"flat": ("Flat (точний)", GRAY, "o"), "hnsw": ("HNSW", BLUE, "s"), "ivfpq": ("IVF-PQ", ORANGE, "^")}
+    sizes = sorted({int(r["papers"]) for r in rows})
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), gridspec_kw={"wspace": 0.32})
+    panels = [("mean_search_ms", "Час пошуку, мс", [0.1, 0.3, 1, 3, 10, 30], 1),
+              ("ram_mib", "Пам'ять індексу, МБ", [1, 10, 100, 1000], 1)]
+    for ax, (key, title, ticks, _) in zip(axes, panels):
+        for index, (label, color, marker) in styles.items():
+            pts = sorted((int(r["papers"]), float(r[key])) for r in rows if r["index"] == index)
+            xs, ys = zip(*pts)
+            ax.plot(xs, ys, color=color, marker=marker, markersize=7, linewidth=2.2, label=label,
+                    markeredgecolor="white", markeredgewidth=1.2)
+            v = ys[-1]
+            if key == "ram_mib":  # лінії Flat і HNSW майже збігаються: підписи розводимо вгору й униз
+                text, dy = (f"{v / 1024:.1f} ГБ" if v > 1024 else f"{v:.0f} МБ"), {"hnsw": 7, "flat": -7}.get(index, 0)
+            else:
+                text, dy = (f"{v:.2f}" if v < 10 else f"{v:.0f}"), 0
+            ax.annotate(text.replace(".", ","), (xs[-1], v), xytext=(7, dy),
+                        textcoords="offset points", va="center", fontsize=9.5, color=color, fontweight="bold")
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xticks(sizes, ["10 тис.", "100 тис.", "1,06 млн"])
+        ax.set_yticks(ticks, [f"{t:g}".replace(".", ",") for t in ticks])
+        ax.minorticks_off()
+        ax.set_xlim(sizes[0] / 1.6, sizes[-1] * 3.2)
+        ax.set_xlabel("статей в індексі")
+        ax.grid(True, color="#efefef")
+        ax.set_axisbelow(True)
+        ax.set_title(title)
+    axes[0].legend(loc="upper left", fontsize=9.5)
+    fig.savefig(out / "13_index_scaling.png")
+    plt.close(fig)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--results", type=Path, default=ROOT / "results" / "full")
@@ -201,7 +295,9 @@ def main():
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     for make, needs in ((search_modes, "eval_modes.csv"), (stage_timings, "profiling.csv"),
-                        (thresholds, "thresholds.json"), (indexes, "index_benchmark.csv"), (answers, "answers.csv")):
+                        (thresholds, "thresholds.json"), (indexes, "index_benchmark.csv"), (answers, "answers.csv"),
+                        (precision, "precision_at_5.csv"), (rag_vs_norag, "rag_vs_norag.csv"),
+                        (index_scaling, "index_scaling.csv")):
         if (args.results / needs).exists():
             make(args.results, args.out)
             print(f"{make.__name__}: готово")

@@ -1,0 +1,302 @@
+{
+  "10000": {
+    "source_sha256": "271d49ab2a7c015415b1e0812d882375b57f4a06b33093d2cc9b5739b893a795",
+    "rows": 10000,
+    "model": "bge",
+    "encoder": {
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "passage": "",
+      "query": "Represent this sentence for searching relevant passages: "
+    },
+    "query_device": "cpu",
+    "question_file": "benchmark_questions_100.json",
+    "questions_sha256": "5bc935127dbe318fc59085ec9a9d6e3899152c35f13e7a7999ad0e1b1613aace",
+    "questions": 100,
+    "k": 10,
+    "cpu": "arm",
+    "platform": "macOS-15.7.3-arm64-arm-64bit",
+    "python": "3.10.14",
+    "versions": {
+      "faiss-cpu": "1.16.0",
+      "numpy": "2.2.6",
+      "pyarrow": "25.0.1",
+      "torch": "2.14.1",
+      "sentence-transformers": "5.1.2",
+      "transformers": "4.57.3",
+      "psutil": "7.2.2"
+    },
+    "latency_method": "One untimed pass, then shuffled single-query FAISS search calls on pre-encoded questions.",
+    "ram_method": "Fresh worker RSS change per loaded index copy, in MiB. The encoder is outside the worker.",
+    "index_builds": {
+      "flat": {
+        "source_sha256": "271d49ab2a7c015415b1e0812d882375b57f4a06b33093d2cc9b5739b893a795",
+        "rows": 10000,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "flat",
+        "dimension": 384,
+        "embedding_sha256": "57eb7825ad65662f446798cae1d21f4fefdd518d1652d2cbd65786aa9f631514",
+        "params": {},
+        "build_threads": 4,
+        "build_seconds": 0.020743041997775435,
+        "bytes": 15360045,
+        "faiss_version": "1.16.0"
+      },
+      "hnsw": {
+        "source_sha256": "271d49ab2a7c015415b1e0812d882375b57f4a06b33093d2cc9b5739b893a795",
+        "rows": 10000,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "hnsw",
+        "dimension": 384,
+        "embedding_sha256": "57eb7825ad65662f446798cae1d21f4fefdd518d1652d2cbd65786aa9f631514",
+        "params": {
+          "M": 32,
+          "efConstruction": 200,
+          "efSearch": 128
+        },
+        "build_threads": 4,
+        "build_seconds": 0.47718166606500745,
+        "bytes": 18077858,
+        "faiss_version": "1.16.0"
+      },
+      "ivfpq": {
+        "source_sha256": "271d49ab2a7c015415b1e0812d882375b57f4a06b33093d2cc9b5739b893a795",
+        "rows": 10000,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "ivfpq",
+        "dimension": 384,
+        "embedding_sha256": "57eb7825ad65662f446798cae1d21f4fefdd518d1652d2cbd65786aa9f631514",
+        "params": {
+          "nlist": 256,
+          "nprobe": 32,
+          "pq_m": 48,
+          "nbits": 8,
+          "train_rows": 10000,
+          "seed": 42
+        },
+        "build_threads": 4,
+        "build_seconds": 3.667890459066257,
+        "bytes": 1348660,
+        "faiss_version": "1.16.0"
+      }
+    }
+  },
+  "100000": {
+    "source_sha256": "21b0a9ffb6323d24fd2fd1163eb962012c75bd0705f5bd881ef3d5142f34d566",
+    "rows": 100000,
+    "model": "bge",
+    "encoder": {
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "passage": "",
+      "query": "Represent this sentence for searching relevant passages: "
+    },
+    "query_device": "cpu",
+    "question_file": "benchmark_questions_100.json",
+    "questions_sha256": "5bc935127dbe318fc59085ec9a9d6e3899152c35f13e7a7999ad0e1b1613aace",
+    "questions": 100,
+    "k": 10,
+    "cpu": "arm",
+    "platform": "macOS-15.7.3-arm64-arm-64bit",
+    "python": "3.10.14",
+    "versions": {
+      "faiss-cpu": "1.16.0",
+      "numpy": "2.2.6",
+      "pyarrow": "25.0.1",
+      "torch": "2.14.1",
+      "sentence-transformers": "5.1.2",
+      "transformers": "4.57.3",
+      "psutil": "7.2.2"
+    },
+    "latency_method": "One untimed pass, then shuffled single-query FAISS search calls on pre-encoded questions.",
+    "ram_method": "Fresh worker RSS change per loaded index copy, in MiB. The encoder is outside the worker.",
+    "index_builds": {
+      "flat": {
+        "source_sha256": "21b0a9ffb6323d24fd2fd1163eb962012c75bd0705f5bd881ef3d5142f34d566",
+        "rows": 100000,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "flat",
+        "dimension": 384,
+        "embedding_sha256": "0872d3e91c59f1ad4bba402b73dd106ce356624758fb86b15a2e2b874dfaa99e",
+        "params": {},
+        "build_threads": 4,
+        "build_seconds": 0.16253320896066725,
+        "bytes": 153600045,
+        "faiss_version": "1.16.0"
+      },
+      "hnsw": {
+        "source_sha256": "21b0a9ffb6323d24fd2fd1163eb962012c75bd0705f5bd881ef3d5142f34d566",
+        "rows": 100000,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "hnsw",
+        "dimension": 384,
+        "embedding_sha256": "0872d3e91c59f1ad4bba402b73dd106ce356624758fb86b15a2e2b874dfaa99e",
+        "params": {
+          "M": 32,
+          "efConstruction": 200,
+          "efSearch": 128
+        },
+        "build_threads": 4,
+        "build_seconds": 22.94931187503971,
+        "bytes": 180820834,
+        "faiss_version": "1.16.0"
+      },
+      "ivfpq": {
+        "source_sha256": "21b0a9ffb6323d24fd2fd1163eb962012c75bd0705f5bd881ef3d5142f34d566",
+        "rows": 100000,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "ivfpq",
+        "dimension": 384,
+        "embedding_sha256": "0872d3e91c59f1ad4bba402b73dd106ce356624758fb86b15a2e2b874dfaa99e",
+        "params": {
+          "nlist": 2564,
+          "nprobe": 32,
+          "pq_m": 48,
+          "nbits": 8,
+          "train_rows": 100000,
+          "seed": 42
+        },
+        "build_threads": 4,
+        "build_seconds": 9.776434834115207,
+        "bytes": 9952212,
+        "faiss_version": "1.16.0"
+      }
+    }
+  },
+  "1058983": {
+    "source_sha256": "1e8b29332664a8e5d4ef9a4a6aa619d2f2a4e0a9559cf6b172dccc5f39560b0f",
+    "rows": 1058983,
+    "model": "bge",
+    "encoder": {
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "passage": "",
+      "query": "Represent this sentence for searching relevant passages: "
+    },
+    "query_device": "cpu",
+    "question_file": "benchmark_questions_100.json",
+    "questions_sha256": "5bc935127dbe318fc59085ec9a9d6e3899152c35f13e7a7999ad0e1b1613aace",
+    "questions": 100,
+    "k": 10,
+    "cpu": "arm",
+    "platform": "macOS-15.7.3-arm64-arm-64bit",
+    "python": "3.10.14",
+    "versions": {
+      "faiss-cpu": "1.16.0",
+      "numpy": "2.2.6",
+      "pyarrow": "25.0.1",
+      "torch": "2.14.1",
+      "sentence-transformers": "5.1.2",
+      "transformers": "4.57.3",
+      "psutil": "7.2.2"
+    },
+    "latency_method": "One untimed pass, then shuffled single-query FAISS search calls on pre-encoded questions.",
+    "ram_method": "Fresh worker RSS change per loaded index copy, in MiB. The encoder is outside the worker.",
+    "index_builds": {
+      "flat": {
+        "source_sha256": "1e8b29332664a8e5d4ef9a4a6aa619d2f2a4e0a9559cf6b172dccc5f39560b0f",
+        "rows": 1058983,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "flat",
+        "dimension": 384,
+        "embedding_sha256": "612c3cd9d66b7b5f31d46a5ebc5a4991eefa07a44f9113d4d82ed880963ef699",
+        "params": {},
+        "build_threads": 4,
+        "build_seconds": 2.017390666063875,
+        "bytes": 1626597933,
+        "faiss_version": "1.16.0"
+      },
+      "hnsw": {
+        "source_sha256": "1e8b29332664a8e5d4ef9a4a6aa619d2f2a4e0a9559cf6b172dccc5f39560b0f",
+        "rows": 1058983,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "hnsw",
+        "dimension": 384,
+        "embedding_sha256": "612c3cd9d66b7b5f31d46a5ebc5a4991eefa07a44f9113d4d82ed880963ef699",
+        "params": {
+          "M": 32,
+          "efConstruction": 200,
+          "efSearch": 128
+        },
+        "build_threads": 4,
+        "build_seconds": 399.0461248329375,
+        "bytes": 1914794422,
+        "faiss_version": "1.16.0"
+      },
+      "ivfpq": {
+        "source_sha256": "1e8b29332664a8e5d4ef9a4a6aa619d2f2a4e0a9559cf6b172dccc5f39560b0f",
+        "rows": 1058983,
+        "model": "bge",
+        "encoder": {
+          "repo": "BAAI/bge-small-en-v1.5",
+          "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+          "passage": "",
+          "query": "Represent this sentence for searching relevant passages: "
+        },
+        "index": "ivfpq",
+        "dimension": 384,
+        "embedding_sha256": "612c3cd9d66b7b5f31d46a5ebc5a4991eefa07a44f9113d4d82ed880963ef699",
+        "params": {
+          "nlist": 4096,
+          "nprobe": 32,
+          "pq_m": 48,
+          "nbits": 8,
+          "train_rows": 200000,
+          "seed": 42
+        },
+        "build_threads": 4,
+        "build_seconds": 44.352329374989495,
+        "bytes": 66020668,
+        "faiss_version": "1.16.0"
+      }
+    }
+  }
+}
