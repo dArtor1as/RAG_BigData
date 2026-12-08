@@ -1,0 +1,402 @@
+[
+  {
+    "question": "How can a streaming system revise windowed aggregates after late events arrive?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "When can a columnar database skip reading entire groups of rows in a Parquet file?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "Which interface designs help users notice uncertainty in automated recommendations?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "What evaluation methods reveal whether a ranking system gives enough exposure to less popular items?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "How do video streaming clients choose a bitrate when network throughput is hard to predict?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "How many samples are needed to estimate the number of distinct items in a data stream?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "How can a search engine rank papers that use different terminology for the same idea?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "How can a robot build a map in a crowded room where landmarks keep moving?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "A document has several people with the same surname. How can a system link each pronoun to the right person?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "What techniques let a robot learn a task from demonstrations that vary in speed and length?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "How do reinforcement learning agents explore when rewards occur only at the end of an episode?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "How can a summarizer preserve numbers and dates from a long source document?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "How can a randomized algorithm estimate the number of triangles in a graph too large for memory?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "Which scheduling algorithms minimize the latest completion time on machines with different speeds?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "Can a mobile robot return to a familiar place when the lighting has changed?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "Which checkpointing schemes reduce recovery time for long-running data processing jobs?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "What techniques keep a frequently updated materialized view fresh at low cost?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "What makes a spoken interface easier to use when several people are talking nearby?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "When does learning from a fixed collection of past actions produce unreliable value estimates?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "How should a time series forecasting model be evaluated when observations arrive at irregular intervals?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "Why do deep networks sometimes give confident predictions on unfamiliar inputs?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "What cues help a tracker recognize the same pedestrian after a long occlusion?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "How can a model learn from a stream of tasks without losing accuracy on earlier ones?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "What interaction techniques make it easier to select small targets in virtual reality?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "Which tests should run first after a small change to a large codebase?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "How can a distributed file system distinguish slow workers from tasks that simply have more data?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "What helps developers locate the cause of a failure that appears only occasionally?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "What makes object detectors trained on sunny streets fail in fog?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "What makes automated bug fixes pass existing tests yet fail on new inputs?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "What happens to conformal prediction intervals when the test distribution shifts?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "How do session-based recommenders adapt when a shopper's intent changes midway through a visit?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "How can a database support fast similarity search together with selective metadata filters?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "How can a data structure answer range queries efficiently while supporting frequent updates?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "How can an edge device decide whether to process an image locally or send it to the cloud?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "What helps several robots divide a warehouse picking task with limited communication?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "How do distributed databases preserve consistency when a network partition heals?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "Which visual encodings help readers compare values across many small charts?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "Can a matching algorithm make good decisions when requests arrive one at a time?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "Which techniques check whether two versions of a program have equivalent behavior?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "Can a language model tell when the passages it retrieved contradict one another?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "Can federated learning handle clients with very different class frequencies?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "How do diffusion models preserve the surroundings of a region being edited?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "How can the influence of individual training samples on a model's prediction be estimated?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "How do Spark jobs handle a join when one key accounts for most of the records?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "How can a question answering system decide when the supplied text contains too little evidence to answer?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "Can a scheduler reduce energy use while meeting deadlines for interactive applications?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "Why can adding servers increase tail latency in a large distributed service?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "How do congestion control algorithms react to sudden changes in wireless bandwidth?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "Can citation links help identify survey papers for a researcher entering a new field?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "How can graph neural networks learn when linked nodes usually belong to different classes?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "How can a mobile interface adapt to one-handed use without disrupting familiar gestures?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "Can a graph partitioner reduce communication while balancing work across machines?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "What is the trade-off between index size and nearest-neighbor recall in product quantization?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "Which shortest path algorithms can reuse earlier work when edge weights change?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "Which benchmarks test whether a model uses evidence buried in the middle of a long prompt?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "What helps a classifier recognize rare classes when most training examples are unlabeled?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "What is the communication cost of checking whether two remote sets overlap?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "How do message queues handle bursts of traffic without overwhelming downstream consumers?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "Can a single photograph reveal the depth of transparent surfaces?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "Which cache replacement policies adapt well to workloads that change throughout the day?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "Which approaches reconstruct a three-dimensional scene from a handful of camera views?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "How can implicit feedback be corrected for the tendency to click the first result?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "What makes a negative training example useful for a dual-encoder retriever?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "What causes interference between containers sharing the same physical machine?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "How do code summarization systems handle functions whose names reveal little about their behavior?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "What techniques reduce the memory needed for the key-value cache during long conversations?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "How do planning algorithms account for uncertainty in a robot's estimated position?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "What makes a query optimizer misestimate the size of a join between correlated tables?",
+    "topic": "Databases and distributed computing"
+  },
+  {
+    "question": "How can a screen reader convey the main trend in a chart without reading every data point?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "How can a segmentation model trace fine object boundaries using only a few labeled images?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "When does combining BM25 with dense retrieval improve search for rare scientific terms?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "How can an adaptive keyboard reduce typing effort for users with limited hand mobility?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "When does a greedy algorithm find an optimal solution to a weighted selection problem?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "How can eye tracking reveal which parts of a dashboard confuse first-time users?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "How do approximation guarantees for set cover change when each item belongs to only a few sets?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "How do researchers measure the maintenance cost of duplicated code across projects?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "How can a vision transformer process high-resolution images on a limited memory budget?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "Which methods transfer a learned grasping policy from simulation to a real robot arm?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "How can a compiler improve memory locality in a deeply nested loop?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "How can a navigation policy predict where pedestrians will move in a busy corridor?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "What limits memory bandwidth when several CPU cores traverse the same large graph?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "What methods recover a full human pose when part of the body falls outside the frame?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "Can a video model recognize an action before the person finishes it?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "Can a type system rule out data races in programs that share mutable state?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "How do delays in shared editing tools affect coordination between remote collaborators?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "Which techniques keep a graph-based vector index searchable while documents are deleted?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "What graph properties make exact counting of independent sets tractable?",
+    "topic": "Algorithms and computational theory"
+  },
+  {
+    "question": "How can tactile feedback improve manipulation of soft objects?",
+    "topic": "Robotics and reinforcement learning"
+  },
+  {
+    "question": "What makes a tokenizer efficient for languages with many word endings?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "Which techniques reduce synchronization delays during distributed training on heterogeneous GPUs?",
+    "topic": "Networks and computer systems"
+  },
+  {
+    "question": "How can a tool distinguish a deliberate API change from an accidental regression?",
+    "topic": "Software engineering and programming languages"
+  },
+  {
+    "question": "Which methods translate idioms in language pairs with little parallel text?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "Can synthetic examples improve named entity recognition in informal messages?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "How do neural rendering methods handle moving objects and changing illumination?",
+    "topic": "Computer vision and graphics"
+  },
+  {
+    "question": "Which active learning strategies are useful when annotation costs vary across examples?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "Which early stopping criteria work when the validation set contains mislabeled examples?",
+    "topic": "Machine learning and statistics"
+  },
+  {
+    "question": "Do explanations help people decide when to override an incorrect model prediction?",
+    "topic": "Human-computer interaction and accessibility"
+  },
+  {
+    "question": "Can a recommender learn a new reader's interests from just three clicks?",
+    "topic": "Information retrieval and recommendation"
+  },
+  {
+    "question": "How do low-rank adapters compare with full fine-tuning when training data is scarce?",
+    "topic": "Natural language processing"
+  },
+  {
+    "question": "Can static analysis identify resource leaks that occur only on exception paths?",
+    "topic": "Software engineering and programming languages"
+  }
+]

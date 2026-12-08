@@ -64,7 +64,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, default=SAMPLE)
     p.add_argument("--work", type=Path, default=DEFAULT_WORK)
-    p.add_argument("--model", choices=MODELS, default="minilm")
+    p.add_argument("--model", choices=MODELS, default="bge")
     p.add_argument("--device", choices=("cpu", "mps", "cuda"), default="cpu")
     p.add_argument("--batch-size", type=positive, default=32)
     p.add_argument("--chunk-size", type=positive, help="Rows per checkpoint (default: 250 for the sample, 200000 for larger corpora).")
