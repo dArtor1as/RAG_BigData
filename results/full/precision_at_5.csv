@@ -1,0 +1,101 @@
+question,topic,bm25,bm25 (м'яко),bge,bge (м'яко),bge+rerank,bge+rerank (м'яко)
+How can a streaming system revise windowed aggregates after late events arrive?,Databases and distributed computing,0.8,0.8,0.4,1.0,0.6,1.0
+When can a columnar database skip reading entire groups of rows in a Parquet file?,Databases and distributed computing,0.2,0.6,0.0,0.4,0.2,0.6
+Which interface designs help users notice uncertainty in automated recommendations?,Human-computer interaction and accessibility,0.0,0.4,0.0,0.6,0.0,0.8
+What evaluation methods reveal whether a ranking system gives enough exposure to less popular items?,Information retrieval and recommendation,0.6,1.0,0.2,0.8,0.8,1.0
+How do video streaming clients choose a bitrate when network throughput is hard to predict?,Networks and computer systems,1.0,1.0,0.8,1.0,1.0,1.0
+How many samples are needed to estimate the number of distinct items in a data stream?,Algorithms and computational theory,0.4,1.0,0.6,1.0,1.0,1.0
+How can a search engine rank papers that use different terminology for the same idea?,Information retrieval and recommendation,0.4,0.6,0.4,0.6,0.6,1.0
+How can a robot build a map in a crowded room where landmarks keep moving?,Robotics and reinforcement learning,0.0,0.8,0.0,0.4,0.2,1.0
+A document has several people with the same surname. How can a system link each pronoun to the right person?,Natural language processing,0.4,0.6,0.4,1.0,0.4,1.0
+What techniques let a robot learn a task from demonstrations that vary in speed and length?,Robotics and reinforcement learning,0.4,0.4,0.4,1.0,0.4,1.0
+How do reinforcement learning agents explore when rewards occur only at the end of an episode?,Robotics and reinforcement learning,0.4,1.0,0.6,0.8,0.4,1.0
+How can a summarizer preserve numbers and dates from a long source document?,Natural language processing,0.0,0.8,0.0,1.0,0.2,1.0
+How can a randomized algorithm estimate the number of triangles in a graph too large for memory?,Algorithms and computational theory,0.8,1.0,1.0,1.0,1.0,1.0
+Which scheduling algorithms minimize the latest completion time on machines with different speeds?,Algorithms and computational theory,0.2,0.6,0.0,0.4,0.0,0.2
+Can a mobile robot return to a familiar place when the lighting has changed?,Robotics and reinforcement learning,0.4,0.6,0.2,0.6,0.2,0.4
+Which checkpointing schemes reduce recovery time for long-running data processing jobs?,Databases and distributed computing,0.8,1.0,0.2,1.0,0.6,1.0
+What techniques keep a frequently updated materialized view fresh at low cost?,Databases and distributed computing,0.6,0.8,1.0,1.0,1.0,1.0
+What makes a spoken interface easier to use when several people are talking nearby?,Human-computer interaction and accessibility,0.0,0.2,0.0,0.4,0.2,0.4
+When does learning from a fixed collection of past actions produce unreliable value estimates?,Robotics and reinforcement learning,0.2,0.4,0.2,0.8,0.0,0.6
+How should a time series forecasting model be evaluated when observations arrive at irregular intervals?,Machine learning and statistics,0.8,1.0,0.8,1.0,0.8,1.0
+Why do deep networks sometimes give confident predictions on unfamiliar inputs?,Machine learning and statistics,0.6,1.0,0.8,0.8,0.6,1.0
+What cues help a tracker recognize the same pedestrian after a long occlusion?,Computer vision and graphics,0.4,0.8,0.6,0.8,0.4,0.8
+How can a model learn from a stream of tasks without losing accuracy on earlier ones?,Machine learning and statistics,0.4,0.8,0.2,0.8,0.6,1.0
+What interaction techniques make it easier to select small targets in virtual reality?,Human-computer interaction and accessibility,1.0,1.0,1.0,1.0,1.0,1.0
+Which tests should run first after a small change to a large codebase?,Software engineering and programming languages,0.0,0.4,0.4,0.6,0.2,0.6
+How can a distributed file system distinguish slow workers from tasks that simply have more data?,Databases and distributed computing,0.0,0.4,0.4,0.4,0.4,0.6
+What helps developers locate the cause of a failure that appears only occasionally?,Software engineering and programming languages,0.2,0.4,0.8,1.0,1.0,1.0
+What makes object detectors trained on sunny streets fail in fog?,Computer vision and graphics,0.2,0.6,0.6,0.6,0.8,1.0
+What makes automated bug fixes pass existing tests yet fail on new inputs?,Software engineering and programming languages,0.0,0.4,0.2,1.0,0.0,0.4
+What happens to conformal prediction intervals when the test distribution shifts?,Machine learning and statistics,1.0,1.0,0.4,1.0,1.0,1.0
+How do session-based recommenders adapt when a shopper's intent changes midway through a visit?,Information retrieval and recommendation,0.4,0.6,0.6,1.0,1.0,1.0
+How can a database support fast similarity search together with selective metadata filters?,Databases and distributed computing,0.2,1.0,0.2,0.8,0.8,1.0
+How can a data structure answer range queries efficiently while supporting frequent updates?,Algorithms and computational theory,0.6,1.0,0.6,1.0,0.2,0.6
+How can an edge device decide whether to process an image locally or send it to the cloud?,Networks and computer systems,0.8,1.0,0.0,1.0,0.6,1.0
+What helps several robots divide a warehouse picking task with limited communication?,Robotics and reinforcement learning,0.2,0.4,0.6,0.8,0.6,0.8
+How do distributed databases preserve consistency when a network partition heals?,Databases and distributed computing,0.0,0.2,0.0,0.8,0.2,1.0
+Which visual encodings help readers compare values across many small charts?,Human-computer interaction and accessibility,0.0,0.6,0.0,0.4,0.6,0.8
+Can a matching algorithm make good decisions when requests arrive one at a time?,Algorithms and computational theory,0.6,1.0,0.8,1.0,0.6,1.0
+Which techniques check whether two versions of a program have equivalent behavior?,Software engineering and programming languages,0.8,1.0,1.0,1.0,1.0,1.0
+Can a language model tell when the passages it retrieved contradict one another?,Natural language processing,0.2,0.6,0.4,1.0,0.2,0.8
+Can federated learning handle clients with very different class frequencies?,Machine learning and statistics,1.0,1.0,1.0,1.0,0.8,1.0
+How do diffusion models preserve the surroundings of a region being edited?,Computer vision and graphics,0.6,0.6,0.6,0.8,0.8,0.8
+How can the influence of individual training samples on a model's prediction be estimated?,Machine learning and statistics,0.8,1.0,0.8,1.0,0.8,1.0
+How do Spark jobs handle a join when one key accounts for most of the records?,Databases and distributed computing,0.2,0.6,0.6,0.6,0.4,0.6
+How can a question answering system decide when the supplied text contains too little evidence to answer?,Natural language processing,0.4,0.4,0.4,1.0,0.8,1.0
+Can a scheduler reduce energy use while meeting deadlines for interactive applications?,Networks and computer systems,0.4,0.8,1.0,1.0,0.6,1.0
+Why can adding servers increase tail latency in a large distributed service?,Networks and computer systems,0.4,0.8,0.4,0.6,0.6,1.0
+How do congestion control algorithms react to sudden changes in wireless bandwidth?,Networks and computer systems,0.6,0.8,0.2,1.0,1.0,1.0
+Can citation links help identify survey papers for a researcher entering a new field?,Information retrieval and recommendation,0.2,1.0,0.0,0.6,0.0,0.8
+How can graph neural networks learn when linked nodes usually belong to different classes?,Machine learning and statistics,0.8,1.0,0.4,0.8,0.8,1.0
+How can a mobile interface adapt to one-handed use without disrupting familiar gestures?,Human-computer interaction and accessibility,0.0,0.4,0.6,0.8,0.8,1.0
+Can a graph partitioner reduce communication while balancing work across machines?,Databases and distributed computing,0.8,1.0,0.6,1.0,1.0,1.0
+What is the trade-off between index size and nearest-neighbor recall in product quantization?,Information retrieval and recommendation,0.8,1.0,0.4,1.0,0.4,0.8
+Which shortest path algorithms can reuse earlier work when edge weights change?,Algorithms and computational theory,0.0,0.4,0.0,0.2,0.0,0.0
+Which benchmarks test whether a model uses evidence buried in the middle of a long prompt?,Natural language processing,0.2,0.8,0.0,0.4,0.0,0.6
+What helps a classifier recognize rare classes when most training examples are unlabeled?,Machine learning and statistics,0.2,0.6,0.2,0.6,0.0,0.4
+What is the communication cost of checking whether two remote sets overlap?,Algorithms and computational theory,0.0,0.2,0.4,1.0,0.2,0.4
+How do message queues handle bursts of traffic without overwhelming downstream consumers?,Networks and computer systems,0.0,0.0,0.0,0.2,0.2,0.8
+Can a single photograph reveal the depth of transparent surfaces?,Computer vision and graphics,1.0,1.0,1.0,1.0,1.0,1.0
+Which cache replacement policies adapt well to workloads that change throughout the day?,Networks and computer systems,0.6,1.0,0.4,1.0,0.6,1.0
+Which approaches reconstruct a three-dimensional scene from a handful of camera views?,Computer vision and graphics,0.4,1.0,0.8,0.8,0.8,1.0
+How can implicit feedback be corrected for the tendency to click the first result?,Information retrieval and recommendation,0.6,1.0,0.2,0.8,0.6,1.0
+What makes a negative training example useful for a dual-encoder retriever?,Information retrieval and recommendation,0.4,1.0,0.6,0.8,0.6,1.0
+What causes interference between containers sharing the same physical machine?,Networks and computer systems,0.8,1.0,0.8,1.0,0.6,0.8
+How do code summarization systems handle functions whose names reveal little about their behavior?,Software engineering and programming languages,0.2,0.6,0.4,1.0,0.4,1.0
+What techniques reduce the memory needed for the key-value cache during long conversations?,Natural language processing,1.0,1.0,1.0,1.0,1.0,1.0
+How do planning algorithms account for uncertainty in a robot's estimated position?,Robotics and reinforcement learning,0.6,0.8,0.6,1.0,1.0,1.0
+What makes a query optimizer misestimate the size of a join between correlated tables?,Databases and distributed computing,0.4,0.6,0.4,0.8,0.8,0.6
+How can a screen reader convey the main trend in a chart without reading every data point?,Human-computer interaction and accessibility,0.4,0.8,0.0,1.0,0.6,0.8
+How can a segmentation model trace fine object boundaries using only a few labeled images?,Computer vision and graphics,0.4,1.0,0.4,1.0,0.8,1.0
+When does combining BM25 with dense retrieval improve search for rare scientific terms?,Information retrieval and recommendation,0.2,0.8,0.0,0.6,0.0,0.8
+How can an adaptive keyboard reduce typing effort for users with limited hand mobility?,Human-computer interaction and accessibility,0.2,0.6,0.6,1.0,0.0,0.8
+When does a greedy algorithm find an optimal solution to a weighted selection problem?,Algorithms and computational theory,0.4,0.8,0.4,1.0,0.4,1.0
+How can eye tracking reveal which parts of a dashboard confuse first-time users?,Human-computer interaction and accessibility,0.2,0.6,0.2,0.8,0.2,0.6
+How do approximation guarantees for set cover change when each item belongs to only a few sets?,Algorithms and computational theory,0.2,0.2,0.2,0.8,0.0,0.8
+How do researchers measure the maintenance cost of duplicated code across projects?,Software engineering and programming languages,0.2,0.4,0.0,0.8,0.0,0.4
+How can a vision transformer process high-resolution images on a limited memory budget?,Computer vision and graphics,1.0,1.0,0.4,0.8,0.8,0.8
+Which methods transfer a learned grasping policy from simulation to a real robot arm?,Robotics and reinforcement learning,0.6,1.0,0.6,0.8,1.0,1.0
+How can a compiler improve memory locality in a deeply nested loop?,Software engineering and programming languages,0.6,1.0,0.4,1.0,0.4,1.0
+How can a navigation policy predict where pedestrians will move in a busy corridor?,Robotics and reinforcement learning,0.4,0.8,0.4,1.0,0.8,1.0
+What limits memory bandwidth when several CPU cores traverse the same large graph?,Networks and computer systems,0.0,0.6,0.2,0.8,0.4,0.8
+What methods recover a full human pose when part of the body falls outside the frame?,Computer vision and graphics,0.4,0.8,0.4,0.8,0.4,1.0
+Can a video model recognize an action before the person finishes it?,Computer vision and graphics,0.4,1.0,0.8,1.0,0.4,1.0
+Can a type system rule out data races in programs that share mutable state?,Software engineering and programming languages,0.4,0.8,0.2,0.4,0.6,1.0
+How do delays in shared editing tools affect coordination between remote collaborators?,Human-computer interaction and accessibility,0.0,0.6,0.2,0.6,0.0,1.0
+Which techniques keep a graph-based vector index searchable while documents are deleted?,Information retrieval and recommendation,0.4,0.8,1.0,1.0,0.8,0.8
+What graph properties make exact counting of independent sets tractable?,Algorithms and computational theory,0.6,0.8,0.8,1.0,0.8,1.0
+How can tactile feedback improve manipulation of soft objects?,Robotics and reinforcement learning,1.0,1.0,0.8,1.0,1.0,1.0
+What makes a tokenizer efficient for languages with many word endings?,Natural language processing,0.2,0.4,0.0,1.0,0.2,0.6
+Which techniques reduce synchronization delays during distributed training on heterogeneous GPUs?,Networks and computer systems,0.8,1.0,0.4,1.0,1.0,1.0
+How can a tool distinguish a deliberate API change from an accidental regression?,Software engineering and programming languages,0.0,0.4,0.2,0.4,0.0,0.4
+Which methods translate idioms in language pairs with little parallel text?,Natural language processing,0.2,1.0,0.4,1.0,0.4,0.8
+Can synthetic examples improve named entity recognition in informal messages?,Natural language processing,0.6,0.8,0.0,1.0,0.4,1.0
+How do neural rendering methods handle moving objects and changing illumination?,Computer vision and graphics,0.4,1.0,0.4,1.0,0.4,1.0
+Which active learning strategies are useful when annotation costs vary across examples?,Machine learning and statistics,0.4,0.8,0.0,1.0,0.0,1.0
+Which early stopping criteria work when the validation set contains mislabeled examples?,Machine learning and statistics,0.2,0.4,0.2,0.2,0.2,0.4
+Do explanations help people decide when to override an incorrect model prediction?,Human-computer interaction and accessibility,0.6,1.0,0.8,1.0,0.6,1.0
+Can a recommender learn a new reader's interests from just three clicks?,Information retrieval and recommendation,0.0,0.4,0.0,0.4,0.0,0.4
+How do low-rank adapters compare with full fine-tuning when training data is scarce?,Natural language processing,0.6,1.0,0.4,1.0,0.6,1.0
+Can static analysis identify resource leaks that occur only on exception paths?,Software engineering and programming languages,0.2,0.8,0.2,0.6,0.2,1.0

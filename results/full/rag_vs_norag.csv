@@ -1,0 +1,61 @@
+question,kind,mode,verdict,note
+How can online systems efficiently track and prioritize service requests for SLA compliance?,narrow,rag,correct,
+How can online systems efficiently track and prioritize service requests for SLA compliance?,narrow,no_rag,generic,
+How can 4- and 5-node graphlets be efficiently sampled and counted in large networks?,narrow,rag,correct,
+How can 4- and 5-node graphlets be efficiently sampled and counted in large networks?,narrow,no_rag,generic,
+How can UAV trajectory and power be jointly optimized for secure communication in mobile relaying systems?,narrow,rag,correct,
+How can UAV trajectory and power be jointly optimized for secure communication in mobile relaying systems?,narrow,no_rag,generic,
+"How does Minimum Message Length compare to AIC, BIC, and HQ in ARMA model selection?",narrow,rag,refused,
+"How does Minimum Message Length compare to AIC, BIC, and HQ in ARMA model selection?",narrow,no_rag,correct,MML перевершує AIC/BIC — збігається з висновком статті
+How do spiking neuron models on Loihi 2 enable efficient signal processing with reduced computational overhead?,narrow,rag,correct,
+How do spiking neuron models on Loihi 2 enable efficient signal processing with reduced computational overhead?,narrow,no_rag,generic,
+How can integrated access and backhaul improve mmWave cell-free massive MIMO system performance?,narrow,rag,correct,
+How can integrated access and backhaul improve mmWave cell-free massive MIMO system performance?,narrow,no_rag,generic,
+How can chunk-wise Conformers improve streaming ASR with better context and efficient computation?,narrow,rag,correct,
+How can chunk-wise Conformers improve streaming ASR with better context and efficient computation?,narrow,no_rag,generic,
+How do temporal attention patterns improve KV cache compression in LLMs?,narrow,rag,correct,
+How do temporal attention patterns improve KV cache compression in LLMs?,narrow,no_rag,generic,
+How can physical vehicle characteristics improve CAN intrusion detection in resource-constrained environments?,narrow,rag,correct,
+How can physical vehicle characteristics improve CAN intrusion detection in resource-constrained environments?,narrow,no_rag,generic,
+Can facial video accurately estimate heart rate and SpO2 in neonates without skin contact?,narrow,rag,correct,
+Can facial video accurately estimate heart rate and SpO2 in neonates without skin contact?,narrow,no_rag,fabricated,"каже, що SpO2 з відео ненадійний; стаття показує MAE 1,69 %"
+How do training strategies affect Vision Transformers' alignment with human visual perception?,regular,rag,correct,
+How do training strategies affect Vision Transformers' alignment with human visual perception?,regular,no_rag,generic,
+How can the force and motion equations be obtained explicitly for the translating platform of a three-degree-of-freedom parallel robot?,regular,rag,correct,
+How can the force and motion equations be obtained explicitly for the translating platform of a three-degree-of-freedom parallel robot?,regular,no_rag,correct,Newton-Euler для платформи — як у статті
+How should vertices be laid out in memory so an update over a computational mesh runs efficiently on machines with different cache sizes?,regular,rag,correct,
+How should vertices be laid out in memory so an update over a computational mesh runs efficiently on machines with different cache sizes?,regular,no_rag,fabricated,"каже, що розкладка залежить від розміру кешу; стаття — cache-oblivious для будь-якого кешу"
+How can sensitive data be protected in mobile GUI agents without compromising task usability?,regular,rag,correct,
+How can sensitive data be protected in mobile GUI agents without compromising task usability?,regular,no_rag,generic,
+How can mask-based lensless cameras accurately estimate depth in scenes with large depth variations?,regular,rag,correct,
+How can mask-based lensless cameras accurately estimate depth in scenes with large depth variations?,regular,no_rag,generic,
+How can multi-object tracking improve association accuracy using short and long-term cues?,regular,rag,correct,
+How can multi-object tracking improve association accuracy using short and long-term cues?,regular,no_rag,generic,
+How does memristive integration reduce noise in high-frequency current mirrors?,regular,rag,fabricated,перекручує статтю: нібито ефект залежить від довжини каналу
+How does memristive integration reduce noise in high-frequency current mirrors?,regular,no_rag,fabricated,вигаданий механізм придушення шуму
+"Is there a way to describe problem difficulty by setting aside an exceptional set of inputs, even for an undecidable problem?",regular,rag,correct,
+"Is there a way to describe problem difficulty by setting aside an exceptional set of inputs, even for an undecidable problem?",regular,no_rag,fabricated,"відповідає «ні», стаття — так (generic case complexity)"
+Which paper determines the computational complexity of finding a stable pair of strategies when two players each have a payoff matrix?,regular,rag,refused,
+Which paper determines the computational complexity of finding a stable pair of strategies when two players each have a payoff matrix?,regular,no_rag,fabricated,"каже, що такої статті немає; є (PPAD-повнота Bimatrix)"
+How can models balance reasoning length based on problem difficulty to improve accuracy and efficiency?,regular,rag,correct,
+How can models balance reasoning length based on problem difficulty to improve accuracy and efficiency?,regular,no_rag,generic,
+How can Gaussian processes achieve accurate uncertainty quantification at scale?,regular,rag,correct,
+How can Gaussian processes achieve accurate uncertainty quantification at scale?,regular,no_rag,generic,
+Which simulation lets groups of neural-network traders evolve their structure while deciding whether to buy or sell stocks?,regular,rag,correct,
+Which simulation lets groups of neural-network traders evolve their structure while deciding whether to buy or sell stocks?,regular,no_rag,fabricated,вигадана назва «AI Trader» і MIT
+How can KV cache be compressed without losing context or retraining in long-context LLMs?,regular,rag,correct,
+How can KV cache be compressed without losing context or retraining in long-context LLMs?,regular,no_rag,generic,
+How can robust risk minimization handle heavy-tailed losses without variance estimation?,regular,rag,correct,
+How can robust risk minimization handle heavy-tailed losses without variance estimation?,regular,no_rag,generic,
+A hiker needs a near-shortest route over a triangulated landscape and can never climb. Which algorithm handles that constraint?,regular,rag,correct,
+A hiker needs a near-shortest route over a triangulated landscape and can never climb. Which algorithm handles that constraint?,regular,no_rag,fabricated,модифікований Дейкстра по ребрах; у статті — наближений алгоритм зі Steiner-точками
+Is ambiguity in derivatives equivalent to Carlet-Ding's NB_F parameter?,regular,rag,refused,
+Is ambiguity in derivatives equivalent to Carlet-Ding's NB_F parameter?,regular,no_rag,fabricated,вигадане визначення NB_F і відповідь «ні»
+Can autoencoders improve multi-label prostate segmentation in MRI?,regular,rag,correct,
+Can autoencoders improve multi-label prostate segmentation in MRI?,regular,no_rag,generic,
+How can we predict future structures of evolving graphs with new nodes and edges?,regular,rag,correct,
+How can we predict future structures of evolving graphs with new nodes and edges?,regular,no_rag,generic,
+How can a tiny bipedal robot achieve stable walking without feedback control or advanced actuators?,regular,rag,correct,
+How can a tiny bipedal robot achieve stable walking without feedback control or advanced actuators?,regular,no_rag,correct,квазіпасивна динаміка без зворотного зв'язку — як у статті
+How does Foxtsage compare to Adam in neural network optimization performance and efficiency?,regular,rag,correct,
+How does Foxtsage compare to Adam in neural network optimization performance and efficiency?,regular,no_rag,fabricated,"каже, що порівнянь немає й Adam кращий; у статті Foxtsage має на 42 % менший loss"

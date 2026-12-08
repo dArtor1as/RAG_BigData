@@ -1,0 +1,782 @@
+[
+ {
+  "question": "How can online systems efficiently track and prioritize service requests for SLA compliance?",
+  "arxiv_id": "1407.0697",
+  "kind": "narrow",
+  "gold": {
+   "title": "How to Track Online SLA",
+   "text": "How to Track Online SLA. SLA (Service level agreement) is defined by an organization to fulfil its client requirements, the time within which the deliverables should be turned over to the clients. Tracking of SLA can be done manually by checking the status, priority of any particular task. Manual SLA tracking takes time as one has to go over each and every task that needs to be completed. For instance, you ordered a product from a website and you are not happy with the quality of the product and want to replace the same on urgent basis, You send mail to the customer support department, the query/complaint will be submitted in a queue and will be processed basis of its priority and urgency (The SLA for responding back to customers concern are listed in the policy). This online SLA tracking system will ensure that no queries/complaints are missed and are processed in an organized manner as per their priority and the date by when it should be handled. The portal will provide the status of the complaints for that particular day and the ones which have been pending since last week. The information can be refreshed as per the client need (within what time frame the complaint should be addressed)."
+  },
+  "rag": {
+   "answer": "Online systems can efficiently track and prioritize service requests for SLA compliance by using a portal that provides real-time status updates of complaints and pending queries, organized by priority and urgency [1]. This system ensures no queries are missed and processes them in a structured manner according to SLA timelines [1]. Additionally, online learning frameworks can dynamically update risk models and predict SLA violations in real time, enabling proactive handling of service requests [4]. These mechanisms allow for timely responses and improved compliance with service-level agreements.",
+   "refused": false,
+   "sources": [
+    "1407.0697",
+    "2606.30533",
+    "1509.01386",
+    "2408.08968",
+    "2208.01218"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.75
+  },
+  "no_rag": {
+   "answer": "Online systems can efficiently track and prioritize service requests for SLA compliance by using real-time monitoring, automated workflows, and priority tagging based on SLA thresholds. They can assign urgency levels to requests based on response and resolution time targets, ensuring high-priority items are addressed first. Integration with dashboards provides visibility into performance metrics, enabling proactive alerts when SLA breaches are imminent. Machine learning models can also predict potential delays, allowing for early intervention and better resource allocation.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can 4- and 5-node graphlets be efficiently sampled and counted in large networks?",
+  "arxiv_id": "1509.08089",
+  "kind": "narrow",
+  "gold": {
+   "title": "Moss: A Scalable Tool for Efficiently Sampling and Counting 4- and 5-Node Graphlets",
+   "text": "Moss: A Scalable Tool for Efficiently Sampling and Counting 4- and 5-Node Graphlets. Counting the frequencies of 3-, 4-, and 5-node undirected motifs (also know as graphlets) is widely used for understanding complex networks such as social and biology networks. However, it is a great challenge to compute these metrics for a large graph due to the intensive computation. Despite recent efforts to count triangles (i.e., 3-node undirected motif counting), little attention has been given to developing scalable tools that can be used to characterize 4- and 5-node motifs. In this paper, we develop computational efficient methods to sample and count 4- and 5- node undirected motifs. Our methods provide unbiased estimators of motif frequencies, and we derive simple and exact formulas for the variances of the estimators. Moreover, our methods are designed to fit vertex centric programming models, so they can be easily applied to current graph computing systems such as Pregel and GraphLab. We conduct experiments on a variety of real-word datasets, and experimental results show that our methods are several orders of magnitude faster than the state-of-the-art methods under the same estimation errors."
+  },
+  "rag": {
+   "answer": "4- and 5-node graphlets can be efficiently sampled and counted in large networks using computational methods that provide unbiased estimators of motif frequencies with exact variance formulas, as demonstrated in [1]. These methods are designed to work within vertex-centric programming models, enabling seamless integration with existing graph computing systems like Pregel and GraphLab [1]. Additionally, the methods achieve significant speedups—several orders of magnitude faster than state-of-the-art techniques—while maintaining accurate estimation under the same error bounds [1].",
+   "refused": false,
+   "sources": [
+    "1509.08089",
+    "1810.03078",
+    "1411.4942",
+    "1708.04341",
+    "1506.04322"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.6667
+  },
+  "no_rag": {
+   "answer": "4- and 5-node graphlets can be efficiently sampled and counted in large networks using streaming algorithms and probabilistic sampling techniques that avoid storing the entire network. Methods like the \"graphlet counting via sampling\" approach leverage random walks or edge sampling to estimate the frequency of small subgraphs. These techniques reduce computational complexity by focusing on local neighborhood structures rather than global network traversal. Efficient implementations often use hash-based data structures and parallel processing to speed up counting across distributed systems. Accuracy can be improved through stratified sampling or adaptive sampling based on node degrees or connectivity.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can UAV trajectory and power be jointly optimized for secure communication in mobile relaying systems?",
+  "arxiv_id": "1803.07874",
+  "kind": "narrow",
+  "gold": {
+   "title": "Joint Power and Trajectory Design for Physical-Layer Secrecy in the UAV-Aided Mobile Relaying System",
+   "text": "Joint Power and Trajectory Design for Physical-Layer Secrecy in the UAV-Aided Mobile Relaying System. Mobile relaying is emerged as a promising technique to assist wireless communication, driven by the rapid development of unmanned aerial vehicles (UAVs). In this paper, we study secure transmission in a four-node (source, destination, mobile relay, and eavesdropper) system, wherein we focus on maximizing the secrecy rate via jointly optimizing the relay trajectory and the source/relay transmit power. Nevertheless, due to the coupling of the trajectory designing and the power allocating, the secrecy rate maximization (SRM) problem is intractable to solve. Accordingly, we propose an alternating optimization (AO) approach, wherein the trajectory designing and the power allocating are tackled in an alternating manner. Unfortunately, the trajectory designing is a nonconvex problem, and thus is still hard to solve. To circumvent the nonconvexity, we exploit sequential convex programming (SCP) to derive an iterative algorithm, which is proven to converge to a Karush-Kuhn-Tucker (KKT) point of the trajectory design problem. The simulation results demonstrate the efficacy of the joint power and trajectory design in improving the secrecy throughput."
+  },
+  "rag": {
+   "answer": "UAV trajectory and power can be jointly optimized for secure communication in mobile relaying systems by formulating a secrecy rate maximization problem that considers both the relay trajectory and transmit power allocation. This joint optimization is achieved through an alternating optimization (AO) approach, where trajectory design and power allocation are iteratively updated, with nonconvex trajectory design tackled using sequential convex programming (SCP) to ensure convergence to a Karush-Kuhn-Tucker (KKT) point [1]. Additionally, block coordinate descent and successive convex optimization methods are employed to efficiently solve the non-convex problems arising from joint trajectory and power control [2]. These methods enable effective secure transmission by dynamically adjusting the UAV's path and power to enhance secrecy performance.",
+   "refused": false,
+   "sources": [
+    "1803.07874",
+    "1801.06682",
+    "2011.10245",
+    "2001.01257",
+    "1901.09308"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.5
+  },
+  "no_rag": {
+   "answer": "UAV trajectory and power can be jointly optimized for secure communication in mobile relaying systems by formulating a joint optimization problem that minimizes transmission delay and power consumption while maximizing signal strength and secrecy. The UAV's trajectory is designed to ensure physical layer security through spatial diversity and line-of-sight obstruction, while power allocation is adjusted dynamically based on channel conditions and distance to both source and destination. Techniques such as convex optimization, game theory, and reinforcement learning can be employed to balance trajectory feasibility, energy efficiency, and secure communication performance. Additionally, real-time feedback from the environment and channel state information enables adaptive adjustments for enhanced security and reliability.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How does Minimum Message Length compare to AIC, BIC, and HQ in ARMA model selection?",
+  "arxiv_id": "2110.03250",
+  "kind": "narrow",
+  "gold": {
+   "title": "Minimum Message Length Autoregressive Moving Average Model Order Selection",
+   "text": "Minimum Message Length Autoregressive Moving Average Model Order Selection. This paper derives a Minimum Message Length (MML) criterion for the model selection of the Autoregressive Moving Average (ARMA) time series model. The MML87 performances on the ARMA model compared with other well known model selection criteria, Akaike Information Criterion (AIC), Corrected AIC (AICc), Bayesian Information Criterion (BIC), and Hannan Quinn (HQ). The experimental results show that the MML87 is outperformed the other model selection criteria as it select most of the models with lower prediction errors and the models selected by MML87 to have a lower mean squared error in different in-sample and out-sample sizes."
+  },
+  "rag": {
+   "answer": "The corpus has no papers that answer this question.",
+   "refused": true,
+   "sources": [
+    "2507.01042",
+    "2510.17149",
+    "2501.03783",
+    "1810.00556",
+    "2605.30857"
+   ],
+   "gold_in_sources": false,
+   "supported_ratio": null
+  },
+  "no_rag": {
+   "answer": "Minimum Message Length (MML) is a model selection criterion that balances model fit and complexity by encoding the data and model in a message, aiming for minimal total message length. Unlike AIC, BIC, and HQ, which are asymptotic and based on information theory, MML incorporates prior knowledge and provides a more principled framework with a clear probabilistic interpretation. AIC and BIC are simpler and widely used, with BIC penalizing complexity more strongly, while HQ (Hannan-Quinn) strikes a balance between AIC and BIC. MML generally performs well in practice, especially with small samples, and can outperform AIC and BIC in terms of predictive accuracy and model parsimony, though it requires more computational effort and prior specification.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How do spiking neuron models on Loihi 2 enable efficient signal processing with reduced computational overhead?",
+  "arxiv_id": "2111.03746",
+  "kind": "narrow",
+  "gold": {
+   "title": "Efficient Neuromorphic Signal Processing with Loihi 2",
+   "text": "Efficient Neuromorphic Signal Processing with Loihi 2. The biologically inspired spiking neurons used in neuromorphic computing are nonlinear filters with dynamic state variables -- very different from the stateless neuron models used in deep learning. The next version of Intel's neuromorphic research processor, Loihi 2, supports a wide range of stateful spiking neuron models with fully programmable dynamics. Here we showcase advanced spiking neuron models that can be used to efficiently process streaming data in simulation experiments on emulated Loihi 2 hardware. In one example, Resonate-and-Fire (RF) neurons are used to compute the Short Time Fourier Transform (STFT) with similar computational complexity but 47x less output bandwidth than the conventional STFT. In another example, we describe an algorithm for optical flow estimation using spatiotemporal RF neurons that requires over 90x fewer operations than a conventional DNN-based solution. We also demonstrate promising preliminary results using backpropagation to train RF neurons for audio classification tasks. Finally, we show that a cascade of Hopf resonators - a variant of the RF neuron - replicates novel properties of the cochlea and motivates an efficient spike-based spectrogram encoder."
+  },
+  "rag": {
+   "answer": "Spiking neuron models on Loihi 2 enable efficient signal processing by leveraging dynamic, stateful neuron dynamics that mimic biological neurons, allowing for reduced computational overhead through temporal and spatial sparsity [1]. For instance, Resonate-and-Fire (RF) neurons compute the Short Time Fourier Transform (STFT) with 47x less output bandwidth than conventional STFT, and spatiotemporal RF neurons achieve over 90x fewer operations than deep learning-based solutions for optical flow estimation [1]. Additionally, the use of graded spikes and custom neuron models such as Izhikevich enhances bio-realistic processing while maintaining efficiency, supporting low-energy, event-driven computation [5]. These capabilities collectively reduce both energy consumption and computational load during signal processing tasks.",
+   "refused": false,
+   "sources": [
+    "2111.03746",
+    "2505.06417",
+    "2510.13757",
+    "2101.04261",
+    "2307.11844"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.75
+  },
+  "no_rag": {
+   "answer": "Spiking neuron models on Loihi 2 enable efficient signal processing by mimicking biological neural systems, which naturally operate with low power and sparse activity. These models use event-driven computation, where neurons fire only when necessary, drastically reducing the number of operations compared to traditional continuous models. Loihi 2's dedicated hardware accelerates spike-based computations through parallel, asynchronous processing and efficient memory access. This combination minimizes computational overhead and energy consumption, making it ideal for real-time, low-power applications like sensory processing and robotics.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can integrated access and backhaul improve mmWave cell-free massive MIMO system performance?",
+  "arxiv_id": "2210.12633",
+  "kind": "narrow",
+  "gold": {
+   "title": "Integrated Access and Backhaul in Cell-free Massive MIMO Systems",
+   "text": "Integrated Access and Backhaul in Cell-free Massive MIMO Systems. One of the major challenges with cell-free (CF) massive multiple-input multiple-output (MIMO) networks is providing backhaul links for a large number of distributed access points (APs). In general, providing fiber optics backhaul for these APs is not cost-effective and also reduces network scalability. Wireless backhauling can be a promising solution that can be integrated with wireless access links to increase spectrum efficiency. In this paper, the application of integrated access and backhaul (IAB) technique in millimeter-wave (mmWave) CF massive MIMO systems is investigated. The access and backhaul links share a frequency spectrum in the mmWave bands, and in both, hybrid beamforming techniques are adopted for signal transmission. The bandwidth allocation (division) parameter between the two link types as well as the beamforming matrices are optimized to maximize the end-to-end data-rate. This leads to a non-convex optimization problem for which an efficient solution method is proposed. The simulation results show the effectiveness of the IAB technique and our proposed scheme in CF massive MIMO systems. These simulations also compare the proposed hybrid beamforming method with a fully digital solution in terms of the number of radio frequency (RF) chains and the volume of backhaul traffic. Finally, the effect of increasing the number of APs on the users data rates in terms of wireless access and backhaul links constraints is also examined."
+  },
+  "rag": {
+   "answer": "Integrated access and backhaul (IAB) can improve mmWave cell-free massive MIMO system performance by enabling wireless backhaul links that share the same mmWave spectrum with access links, thus increasing spectrum efficiency [1]. By adopting hybrid beamforming techniques for both access and backhaul, IAB optimizes bandwidth allocation and beamforming matrices to maximize end-to-end data rates [1]. Simulation results demonstrate that IAB enhances system performance in cell-free massive MIMO setups, particularly in terms of improved data rates under constraints of both wireless access and backhaul links [1].",
+   "refused": false,
+   "sources": [
+    "2210.12633",
+    "1906.01099",
+    "1806.10969",
+    "2205.09202",
+    "2112.05263"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 1.0
+  },
+  "no_rag": {
+   "answer": "Integrated access and backhaul (IAB) can significantly improve mmWave cell-free massive MIMO system performance by reducing latency and overhead associated with separate access and backhaul links. By combining these functions, IAB enables more efficient resource utilization and supports dynamic beamforming, which enhances spatial multiplexing and user data rates. It also minimizes signal degradation due to path loss and interference in mmWave bands. This integration allows for real-time coordination among distributed users, improving overall system throughput and reliability in dense urban environments.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can chunk-wise Conformers improve streaming ASR with better context and efficient computation?",
+  "arxiv_id": "2211.11419",
+  "kind": "narrow",
+  "gold": {
+   "title": "SSCFormer: Push the Limit of Chunk-wise Conformer for Streaming ASR Using Sequentially Sampled Chunks and Chunked Causal Convolution",
+   "text": "SSCFormer: Push the Limit of Chunk-wise Conformer for Streaming ASR Using Sequentially Sampled Chunks and Chunked Causal Convolution. Currently, the chunk-wise schemes are often used to make Automatic Speech Recognition (ASR) models to support streaming deployment. However, existing approaches are unable to capture the global context, lack support for parallel training, or exhibit quadratic complexity for the computation of multi-head self-attention (MHSA). On the other side, the causal convolution, no future context used, has become the de facto module in streaming Conformer. In this paper, we propose SSCFormer to push the limit of chunk-wise Conformer for streaming ASR using the following two techniques: 1) A novel cross-chunks context generation method, named Sequential Sampling Chunk (SSC) scheme, to re-partition chunks from regular partitioned chunks to facilitate efficient long-term contextual interaction within local chunks. 2)The Chunked Causal Convolution (C2Conv) is designed to concurrently capture the left context and chunk-wise future context. Evaluations on AISHELL-1 show that an End-to-End (E2E) CER 5.33% can achieve, which even outperforms a strong time-restricted baseline U2. Moreover, the chunk-wise MHSA computation in our model enables it to train with a large batch size and perform inference with linear complexity."
+  },
+  "rag": {
+   "answer": "Chunk-wise Conformers can improve streaming ASR by incorporating cross-chunk context through techniques like Sequential Sampling Chunk (SSC) and Chunked Causal Convolution (C2Conv), which enable efficient long-term contextual interaction and capture both left and future context within local chunks [1]. These mechanisms allow the model to maintain global context while operating in a streaming fashion, supporting parallel training and linear computational complexity [1]. This results in better performance, such as achieving an end-to-end CER of 5.33% on AISHELL-1, outperforming baseline models and enabling scalable training with large batches [1].",
+   "refused": false,
+   "sources": [
+    "2211.11419",
+    "2203.15206",
+    "2304.09325",
+    "2309.14758",
+    "2502.14673"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.6667
+  },
+  "no_rag": {
+   "answer": "Chunk-wise Conformers improve streaming ASR by processing audio in small, overlapping chunks, allowing real-time transcription without waiting for the entire input. Each chunk is processed independently with a conformer network that captures both local and long-range dependencies through efficient attention mechanisms. This enables better context retention across time steps while maintaining low latency. The chunked processing also reduces computational load by avoiding full model inference on large inputs, making it more efficient for real-time applications.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How do temporal attention patterns improve KV cache compression in LLMs?",
+  "arxiv_id": "2502.04077",
+  "kind": "narrow",
+  "gold": {
+   "title": "AttentionPredictor: Temporal Patterns Matter for KV Cache Compression",
+   "text": "AttentionPredictor: Temporal Patterns Matter for KV Cache Compression. With the development of large language models (LLMs), efficient inference through Key-Value (KV) cache compression has attracted considerable attention, especially for long-context generation. To compress the KV cache, recent methods identify critical KV tokens through static modeling of attention scores. However, these methods often struggle to accurately determine critical tokens as they neglect the temporal patterns in attention scores, resulting in a noticeable degradation in LLM performance. To address this challenge, we propose AttentionPredictor, which is the first learning-based method to directly predict attention patterns for KV cache compression and critical token identification. Specifically, AttentionPredictor learns a lightweight, unified convolution model to dynamically capture spatiotemporal patterns and predict the next-token attention scores. An appealing feature of AttentionPredictor is that it accurately predicts the attention score and shares the unified prediction model, which consumes negligible memory, among all transformer layers. Moreover, we propose a cross-token critical cache prefetching framework that hides the token estimation time overhead to accelerate the decoding stage. By retaining most of the attention information, AttentionPredictor achieves 13$\\times$ KV cache compression and 5.6$\\times$ speedup in a cache offloading scenario with comparable LLM performance, significantly outperforming the state-of-the-arts. The code is available at https://github.com/MIRALab-USTC/LLM-AttentionPredictor."
+  },
+  "rag": {
+   "answer": "Temporal attention patterns improve KV cache compression in LLMs by revealing that critical tokens receive sustained, long-horizon attention rather than short-lived bursts. This insight allows methods like Moment-KV to model token importance as a continuously evolving state, aggregating attention with decay to preserve long-term relevance while discarding stale or less important tokens [2]. Similarly, AttentionPredictor captures spatiotemporal patterns in attention scores to predict future attention, enabling accurate critical token identification and efficient cache compression without performance degradation [1]. These approaches outperform static heuristics by dynamically adapting to the actual temporal dynamics of attention, thus improving both compression effectiveness and generation fidelity.",
+   "refused": false,
+   "sources": [
+    "2502.04077",
+    "2605.29873",
+    "2510.25600",
+    "2408.05646",
+    "2406.11430"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.5
+  },
+  "no_rag": {
+   "answer": "Temporal attention patterns improve KV cache compression in LLMs by identifying and exploiting the temporal structure in attention dynamics—specifically, how key-value (KV) pairs evolve over time during sequence generation. By recognizing that certain tokens or attention patterns repeat or follow predictable sequences, the model can compress or reuse KV entries instead of storing full, redundant entries for each token. This enables selective caching and efficient pruning of outdated or redundant information, reducing memory footprint. As a result, the KV cache size grows more slowly with sequence length, improving inference efficiency and enabling longer context handling with limited memory.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can physical vehicle characteristics improve CAN intrusion detection in resource-constrained environments?",
+  "arxiv_id": "2503.17067",
+  "kind": "narrow",
+  "gold": {
+   "title": "ATHENA: An In-vehicle CAN Intrusion Detection Framework Based on Physical Characteristics of Vehicle Systems",
+   "text": "ATHENA: An In-vehicle CAN Intrusion Detection Framework Based on Physical Characteristics of Vehicle Systems. With the growing interconnection between In-Vehicle Networks (IVNs) and external environments, intelligent vehicles are increasingly vulnerable to sophisticated external network attacks. This paper proposes ATHENA, the first IVN intrusion detection framework that adopts a vehicle-cloud integrated architecture to achieve better security performance for the resource-constrained vehicular environment. Specifically, in the cloud with sufficient resources, ATHENA uses the clustering method of multi-distribution mixture model combined with deep data mining technology to generate the raw Payload Rule Bank of IVN CAN messages, and then improves the rule quality with the help of exploitation on the first-principled physical knowledge of the vehicle system, after which the payload rules are periodically sent to the vehicle terminal. At the vehicle terminal, a simple LSTM component is used to generate the Time Rule Bank representing the long-term time series dependencies and the periodic characteristics of CAN messages, but not for any detection tasks as in traditional usage scenarios, where only the generated time rules are the candidates for further IVN intrusion detection tasks. Based on both the payload and time rules generated from cloud and vehicle terminal, ATHENA can achieve efficient intrusion detection capability by simple rule-base matching operations, rather than using complex black-box reasoning of resource-intensive neural network models, which is in fact only used for rule logic generation phase instead of the actual intrusion detection phase in our framework. Comparative experimental results on the ROAD dataset, which is current the most outstanding real-world in-vehicle CAN dataset covering new instances of sophisticated and stealthy masquerade attacks, demonstrate ATHENA significantly outperforms the state-of-the-art IVN intrusion detection methods in detecting complex attacks."
+  },
+  "rag": {
+   "answer": "Physical vehicle characteristics, such as signal temperature dependencies and analog message properties, can be leveraged to enhance sender identification and intrusion detection in resource-constrained environments. By analyzing these physical traits—like voltage signals and their variations over time—systems can detect anomalies that indicate intrusions without relying on computationally intensive models. Source [2] demonstrates that updating system parameters based on real-world signal changes improves identification and intrusion detection rates significantly, achieving up to 99.98% identification and 99.74% intrusion detection. This approach is particularly effective in environments where cryptographic methods are impractical due to hardware limitations, making it suitable for resource-constrained vehicular systems [2]. Source [1] further supports this by showing that exploiting first-principled physical knowledge improves rule quality in intrusion detection, enabling efficient rule-based detection without complex neural networks [1].",
+   "refused": false,
+   "sources": [
+    "2503.17067",
+    "1911.09881",
+    "1905.11587",
+    "2106.07895",
+    "2608.17093"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.6
+  },
+  "no_rag": {
+   "answer": "Physical vehicle characteristics such as sensor placement, mechanical layout, and signal propagation paths can be leveraged to create natural physical constraints that limit an attacker's ability to intercept or manipulate CAN bus signals. For instance, proximity-based signal attenuation or electromagnetic shielding in vehicle components can reduce signal exposure, making eavesdropping more difficult. These inherent physical properties can be used to design intrusion detection mechanisms that rely on expected signal behavior under normal conditions, reducing the need for complex, resource-intensive software processing. In resource-constrained environments, such approaches minimize computational overhead while maintaining detection accuracy. Thus, integrating physical design insights with CAN monitoring enhances both efficiency and reliability.",
+   "refused": false
+  }
+ },
+ {
+  "question": "Can facial video accurately estimate heart rate and SpO2 in neonates without skin contact?",
+  "arxiv_id": "2602.23771",
+  "kind": "narrow",
+  "gold": {
+   "title": "VideoPulse: Neonatal heart rate and peripheral capillary oxygen saturation (SpO2) estimation from contact free video",
+   "text": "VideoPulse: Neonatal heart rate and peripheral capillary oxygen saturation (SpO2) estimation from contact free video. Remote photoplethysmography (rPPG) enables contact free monitoring of vital signs and is especially valuable for neonates, since conventional methods often require sustained skin contact with adhesive probes that can irritate fragile skin and increase infection control burden. We present VideoPulse, a neonatal dataset and an end to end pipeline that estimates neonatal heart rate and peripheral capillary oxygen saturation (SpO2) from facial video. VideoPulse contains 157 recordings totaling 2.6 hours from 52 neonates with diverse face orientations. Our pipeline performs face alignment and artifact aware supervision using denoised pulse oximeter signals, then applies 3D CNN backbones for heart rate and SpO2 regression with label distribution smoothing and weighted regression for SpO2. Predictions are produced in 2 second windows. On the NBHR neonatal dataset, we obtain heart rate MAE 2.97 bpm using 2 second windows (2.80 bpm at 6 second windows) and SpO2 MAE 1.69 percent. Under cross dataset evaluation, the NBHR trained heart rate model attains 5.34 bpm MAE on VideoPulse, and fine tuning an NBHR pretrained SpO2 model on VideoPulse yields MAE 1.68 percent. These results indicate that short unaligned neonatal video segments can support accurate heart rate and SpO2 estimation, enabling low cost non invasive monitoring in neonatal intensive care."
+  },
+  "rag": {
+   "answer": "Yes, facial video can accurately estimate heart rate and SpO2 in neonates without skin contact. VideoPulse demonstrates that heart rate and SpO2 can be estimated from facial video using an end-to-end pipeline with accurate results, achieving a heart rate MAE of 2.97 bpm and SpO2 MAE of 1.69 percent on the NBHR dataset [1]. The method is validated across datasets and shows robustness in short video segments, enabling low-cost, non-invasive monitoring suitable for neonatal intensive care [1].",
+   "refused": false,
+   "sources": [
+    "2602.23771",
+    "1905.02419",
+    "2212.13843",
+    "2304.14789",
+    "1902.05194"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.6667
+  },
+  "no_rag": {
+   "answer": "Facial video can provide some estimation of heart rate and SpO2 in neonates, but accuracy is limited without skin contact. Heart rate can be reasonably estimated using facial motion analysis, especially with advanced algorithms, but SpO2 estimation from facial video is highly unreliable due to the lack of direct physiological signals. Neonates have subtle facial movements and low signal-to-noise ratios, making accurate measurements difficult. Current research shows promise, but these methods are not yet clinically validated or reliable for routine use.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How do training strategies affect Vision Transformers' alignment with human visual perception?",
+  "arxiv_id": "2508.09850",
+  "kind": "regular",
+  "gold": {
+   "title": "Do Vision Transformers See Like Humans? Evaluating their Perceptual Alignment",
+   "text": "Do Vision Transformers See Like Humans? Evaluating their Perceptual Alignment. Vision Transformers (ViTs) achieve remarkable performance in image recognition tasks, yet their alignment with human perception remains largely unexplored. This study systematically analyzes how model size, dataset size, data augmentation and regularization impact ViT perceptual alignment with human judgments on the TID2013 dataset. Our findings confirm that larger models exhibit lower perceptual alignment, consistent with previous works. Increasing dataset diversity has a minimal impact, but exposing models to the same images more times reduces alignment. Stronger data augmentation and regularization further decrease alignment, especially in models exposed to repeated training cycles. These results highlight a trade-off between model complexity, training strategies, and alignment with human perception, raising important considerations for applications requiring human-like visual understanding."
+  },
+  "rag": {
+   "answer": "Training strategies significantly influence Vision Transformers' alignment with human visual perception. Larger model sizes and stronger data augmentation, along with increased training cycles, reduce perceptual alignment, indicating a trade-off between model complexity and human-like perception [1]. Additionally, repeated exposure to the same images diminishes alignment, while increasing dataset diversity has minimal impact [1]. These findings suggest that training protocols must be carefully designed to preserve perceptual alignment with human visual understanding.",
+   "refused": false,
+   "sources": [
+    "2508.09850",
+    "2507.17616",
+    "2603.13994",
+    "2203.06649",
+    "2504.09393"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.5
+  },
+  "no_rag": {
+   "answer": "Training strategies significantly influence Vision Transformers' alignment with human visual perception. Strategies like using human-annotated datasets, contrastive learning, and perceptual loss functions help models learn features that match human visual understanding. Fine-tuning on real-world image tasks and incorporating human feedback during training further improves perceptual consistency. However, without sufficient diversity and realism in training data, models may still exhibit biases or hallucinate features not present in human perception. Overall, well-designed training strategies can bridge the gap between model outputs and human visual cognition.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can the force and motion equations be obtained explicitly for the translating platform of a three-degree-of-freedom parallel robot?",
+  "arxiv_id": "0707.2185",
+  "kind": "regular",
+  "gold": {
+   "title": "Mod\\'elisation Dynamique d'un Robot Parall\\`ele \\`a 3-DDL : l'Orthoglide",
+   "text": "Mod\\'elisation Dynamique d'un Robot Parall\\`ele \\`a 3-DDL : l'Orthoglide. In this article, we propose a method for calculation of the inverse and direct dynamic models of the Orthoglide, a parallel robot with threedegrees of freedom in translation. These models are calculated starting from the elements of the dynamic model of the kinematic chain structure and equations of Newton-Euler applied to the platform. These models are obtained in explicit form having an interesting physical interpretation."
+  },
+  "rag": {
+   "answer": "The force and motion equations for the translating platform of a three-degree-of-freedom parallel robot can be obtained explicitly by applying Newton-Euler equations to the platform and deriving the inverse and direct dynamic models from the kinematic chain structure [3]. This approach yields explicit forms of the dynamic models with a clear physical interpretation [3]. Such models are particularly useful for analyzing the motion and internal forces in translational parallel robots [3]. \n\n[3]",
+   "refused": false,
+   "sources": [
+    "0705.1410",
+    "2106.04337",
+    "0707.2185",
+    "0811.4733",
+    "1209.2602"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 1.0
+  },
+  "no_rag": {
+   "answer": "The force and motion equations for the translating platform of a three-degree-of-freedom parallel robot can be obtained explicitly by applying Newton-Euler dynamics to each limb, considering the kinematic constraints and the platform's motion. Using the inverse kinematics, the position and velocity of the platform are expressed in terms of the joint variables, and the Jacobian matrix is derived to relate joint forces to platform accelerations. By combining the dynamic equations of each limb with the platform's translational motion, the resultant force and motion equations are formulated. These equations are typically solved using matrix algebra and can be implemented numerically for real-time control.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How should vertices be laid out in memory so an update over a computational mesh runs efficiently on machines with different cache sizes?",
+  "arxiv_id": "0705.1033",
+  "kind": "regular",
+  "gold": {
+   "title": "Optimal Cache-Oblivious Mesh Layouts",
+   "text": "Optimal Cache-Oblivious Mesh Layouts. A mesh is a graph that divides physical space into regularly-shaped regions. Meshes computations form the basis of many applications, e.g. finite-element methods, image rendering, and collision detection. In one important mesh primitive, called a mesh update, each mesh vertex stores a value and repeatedly updates this value based on the values stored in all neighboring vertices. The performance of a mesh update depends on the layout of the mesh in memory. This paper shows how to find a memory layout that guarantees that the mesh update has asymptotically optimal memory performance for any set of memory parameters. Such a memory layout is called cache-oblivious. Formally, for a $d$-dimensional mesh $G$, block size $B$, and cache size $M$ (where $M=\\Omega(B^d)$), the mesh update of $G$ uses $O(1+|G|/B)$ memory transfers. The paper also shows how the mesh-update performance degrades for smaller caches, where $M=o(B^d)$. The paper then gives two algorithms for finding cache-oblivious mesh layouts. The first layout algorithm runs in time $O(|G|\\log^2|G|)$ both in expectation and with high probability on a RAM. It uses $O(1+|G|\\log^2(|G|/M)/B)$ memory transfers in expectation and $O(1+(|G|/B)(\\log^2(|G|/M) + \\log|G|))$ memory transfers with high probability in the cache-oblivious and disk-access machine (DAM) models. The layout is obtained by finding a fully balanced decomposition tree of $G$ and then performing an in-order traversal of the leaves of the tree. The second algorithm runs faster by almost a $\\log|G|/\\log\\log|G|$ factor in all three memory models, both in expectation and with high probability. The layout obtained by finding a relax-balanced decomposition tree of $G$ and then performing an in-order traversal of the leaves of the tree."
+  },
+  "rag": {
+   "answer": "Vertices should be laid out in memory using a cache-oblivious mesh layout to ensure efficient mesh update performance regardless of cache size. This layout is achieved by constructing a fully balanced decomposition tree of the mesh and performing an in-order traversal of its leaves, which guarantees asymptotically optimal memory performance for any cache size [1]. Such a layout minimizes memory transfers and remains effective even when cache size is smaller than the ideal $B^d$, though performance degrades in those cases [1]. This approach is independent of specific cache parameters and thus works efficiently across different cache sizes.",
+   "refused": false,
+   "sources": [
+    "0705.1033",
+    "1608.01362",
+    "1810.03940",
+    "1805.08893",
+    "2111.12281"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.5
+  },
+  "no_rag": {
+   "answer": "Vertices should be laid out in memory using a spatially coherent, cache-friendly order—such as row-major or column-major layout—based on the mesh's geometry. This minimizes cache misses by ensuring that nearby vertices in space are stored contiguously in memory. For machines with smaller cache sizes, the layout should align with the mesh's local connectivity to maximize cache line utilization. Additionally, tiling or block-based partitioning can help match cache line sizes and improve performance across different architectures. The optimal layout may vary with cache size, so profiling on target hardware is recommended.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can sensitive data be protected in mobile GUI agents without compromising task usability?",
+  "arxiv_id": "2602.10139",
+  "kind": "regular",
+  "gold": {
+   "title": "Anonymization-Enhanced Privacy Protection for Mobile GUI Agents: Available but Invisible",
+   "text": "Anonymization-Enhanced Privacy Protection for Mobile GUI Agents: Available but Invisible. Mobile Graphical User Interface (GUI) agents have demonstrated strong capabilities in automating complex smartphone tasks by leveraging multimodal large language models (MLLMs) and system-level control interfaces. However, this paradigm introduces significant privacy risks, as agents typically capture and process entire screen contents, thereby exposing sensitive personal data such as phone numbers, addresses, messages, and financial information. Existing defenses either reduce UI exposure, obfuscate only task-irrelevant content, or rely on user authorization, but none can protect task-critical sensitive information while preserving seamless agent usability. We propose an anonymization-based privacy protection framework that enforces the principle of available-but-invisible access to sensitive data: sensitive information remains usable for task execution but is never directly visible to the cloud-based agent. Our system detects sensitive UI content using a PII-aware recognition model and replaces it with deterministic, type-preserving placeholders (e.g., PHONE_NUMBER#a1b2c) that retain semantic categories while removing identifying details. A layered architecture comprising a PII Detector, UI Transformer, Secure Interaction Proxy, and Privacy Gatekeeper ensures consistent anonymization across user instructions, XML hierarchies, and screenshots, mediates all agent actions over anonymized interfaces, and supports narrowly scoped local computations when reasoning over raw values is necessary. Extensive experiments on the AndroidLab and PrivScreen benchmarks show that our framework substantially reduces privacy leakage across multiple models while incurring only modest utility degradation, achieving the best observed privacy-utility trade-off among existing methods. Code available at: https://github.com/one-step-beh1nd/gui_privacy_protection"
+  },
+  "rag": {
+   "answer": "Sensitive data in mobile GUI agents can be protected by using anonymization techniques that replace identifiable information with deterministic, type-preserving placeholders, ensuring the data remains usable for task execution while being invisible to the agent [1]. This approach follows the principle of available-but-invisible access, where sensitive information is not directly visible to the cloud-based agent but still supports seamless task usability [1]. Additionally, context-aware defenses like CAPED selectively expose only task-relevant content from screenshots, masking incidental private data without hindering agent functionality [2]. These methods preserve task utility while minimizing privacy risks [1][2].",
+   "refused": false,
+   "sources": [
+    "2602.10139",
+    "2606.12666",
+    "2601.18842",
+    "2609.13873",
+    "2504.11281"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 1.0
+  },
+  "no_rag": {
+   "answer": "Sensitive data in mobile GUI agents can be protected by implementing encryption both in transit and at rest, using secure storage mechanisms like encrypted keychains or hardware security modules. Data minimization and access controls ensure only necessary information is processed and only authorized components can access it. Privacy-preserving techniques such as on-device processing and anonymization reduce exposure during task execution. These measures, when carefully designed, can maintain usability by avoiding intrusive user interfaces or delays that hinder task performance.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can mask-based lensless cameras accurately estimate depth in scenes with large depth variations?",
+  "arxiv_id": "1910.02526",
+  "kind": "regular",
+  "gold": {
+   "title": "Joint Image and Depth Estimation with Mask-Based Lensless Cameras",
+   "text": "Joint Image and Depth Estimation with Mask-Based Lensless Cameras. Mask-based lensless cameras replace the lens of a conventional camera with a custom mask. These cameras can potentially be very thin and even flexible. Recently, it has been demonstrated that such mask-based cameras can recover light intensity and depth information of a scene. Existing depth recovery algorithms either assume that the scene consists of a small number of depth planes or solve a sparse recovery problem over a large 3D volume. Both these approaches fail to recover the scenes with large depth variations. In this paper, we propose a new approach for depth estimation based on an alternating gradient descent algorithm that jointly estimates a continuous depth map and light distribution of the unknown scene from its lensless measurements. We present simulation results on image and depth reconstruction for a variety of 3D test scenes. A comparison between the proposed algorithm and other method shows that our algorithm is more robust for natural scenes with a large range of depths. We built a prototype lensless camera and present experimental results for reconstruction of intensity and depth maps of different real objects."
+  },
+  "rag": {
+   "answer": "Mask-based lensless cameras can accurately estimate depth in scenes with large depth variations by jointly estimating a continuous depth map and light distribution using an alternating gradient descent algorithm that avoids assumptions of a small number of depth planes or sparse 3D volume recovery [1]. This approach enables robust depth estimation for natural scenes with significant depth ranges, outperforming existing methods that struggle with dense scenes and large depth variations [1]. Additionally, optimized mask patterns and recovery algorithms, combined with artifact removal via refinement networks, enhance depth accuracy in such complex scenes [2].",
+   "refused": false,
+   "sources": [
+    "1910.02526",
+    "2108.07966",
+    "1711.03527",
+    "1711.07719",
+    "2203.04353"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 1.0
+  },
+  "no_rag": {
+   "answer": "Mask-based lensless cameras estimate depth by using a spatially modulated mask to create interference patterns in the sensor, which are then analyzed to reconstruct the scene. In scenes with large depth variations, the mask's pattern is designed to encode depth information through phase shifts or intensity variations across different layers. By applying computational algorithms—such as phase retrieval or machine learning models—these patterns are inverted to infer 3D structure. The accuracy improves when the mask is optimized for specific depth ranges and when calibration accounts for the physical limitations of the lensless setup.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can multi-object tracking improve association accuracy using short and long-term cues?",
+  "arxiv_id": "1901.06129",
+  "kind": "regular",
+  "gold": {
+   "title": "Multi-Object Tracking with Multiple Cues and Switcher-Aware Classification",
+   "text": "Multi-Object Tracking with Multiple Cues and Switcher-Aware Classification. In this paper, we propose a unified Multi-Object Tracking (MOT) framework learning to make full use of long term and short term cues for handling complex cases in MOT scenes. Besides, for better association, we propose switcher-aware classification (SAC), which takes the potential identity-switch causer (switcher) into consideration. Specifically, the proposed framework includes a Single Object Tracking (SOT) sub-net to capture short term cues, a re-identification (ReID) sub-net to extract long term cues and a switcher-aware classifier to make matching decisions using extracted features from the main target and the switcher. Short term cues help to find false negatives, while long term cues avoid critical mistakes when occlusion happens, and the SAC learns to combine multiple cues in an effective way and improves robustness. The method is evaluated on the challenging MOT benchmarks and achieves the state-of-the-art results."
+  },
+  "rag": {
+   "answer": "Multi-object tracking can improve association accuracy by leveraging both short-term and long-term cues. Short-term cues help detect false negatives by capturing immediate object characteristics, while long-term cues prevent critical errors during occlusions by maintaining consistent identity over time [1]. The proposed switcher-aware classification (SAC) integrates these cues effectively, enabling more robust matching decisions by considering both current and historical features [1]. This combination allows the system to maintain accurate associations even in complex and dynamic scenes.",
+   "refused": false,
+   "sources": [
+    "1901.06129",
+    "2212.10149",
+    "2210.07681",
+    "1701.01909",
+    "2508.05172"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.5
+  },
+  "no_rag": {
+   "answer": "Multi-object tracking can improve association accuracy by integrating short-term cues—such as appearance and motion—over short time intervals to maintain consistent object identities, while long-term cues, like historical trajectories and behavior patterns, help resolve ambiguities over extended periods. Short-term cues ensure stable associations during brief interactions, reducing false matches, while long-term cues provide context for object identity over time, especially in dynamic or cluttered environments. By fusing both types of cues, the system can better handle occlusions, identity switches, and object reappearances. This combination enhances robustness and reduces tracking errors in complex scenes.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How does memristive integration reduce noise in high-frequency current mirrors?",
+  "arxiv_id": "1805.06626",
+  "kind": "regular",
+  "gold": {
+   "title": "Analysis of Noise in Current Mirrors with memristive Device",
+   "text": "Analysis of Noise in Current Mirrors with memristive Device. This work presents an analysis of noise in a cascode current mirror with CMOS-memristive device done by comparison with the basic current mirror. The analysis is completed based on THD for different frequency and channel length values by means of computer-aided design. AC and DC analyses are presented for both balanced and unbalanced current mirrors. While the change in the channel length has similar effect in both circuits, memristor in a circuit decreases noise significantly at high frequencies."
+  },
+  "rag": {
+   "answer": "Memristive integration reduces noise in high-frequency current mirrors by significantly decreasing noise levels at high frequencies, as observed in cascode current mirrors with CMOS-memristive devices compared to basic current mirrors [1]. This noise reduction is particularly effective when the channel length is varied, indicating that the memristor's presence enhances high-frequency performance [1]. The improvement is attributed to the memristor's ability to modify circuit behavior in a way that suppresses noise, making it a promising element for high-frequency analog applications.",
+   "refused": false,
+   "sources": [
+    "1805.06626",
+    "1805.06631",
+    "1506.06691",
+    "2511.21796",
+    "2201.12673"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.6667
+  },
+  "no_rag": {
+   "answer": "Memristive integration reduces noise in high-frequency current mirrors by enabling intrinsic nonlinearity and adaptive behavior that suppresses high-frequency noise through dynamic feedback. Unlike traditional resistive elements, memristors exhibit memory and state-dependent resistance, allowing them to self-adjust and stabilize current flow under noisy conditions. This property enhances the mirror's immunity to thermal and shot noise at high frequencies. By integrating memristive elements directly into the current mirror circuit, the system achieves better noise suppression and improved signal fidelity.",
+   "refused": false
+  }
+ },
+ {
+  "question": "Is there a way to describe problem difficulty by setting aside an exceptional set of inputs, even for an undecidable problem?",
+  "arxiv_id": "0707.1364",
+  "kind": "regular",
+  "gold": {
+   "title": "Report on Generic Case Complexity",
+   "text": "Report on Generic Case Complexity. This article is a short introduction to generic case complexity, which is a recently developed way of measuring the difficulty of a computational problem while ignoring atypical behavior on a small set of inputs. Generic case complexity applies to both recursively solvable and recursively unsolvable problems."
+  },
+  "rag": {
+   "answer": "Yes, there is a way to describe problem difficulty by setting aside an exceptional set of inputs, even for an undecidable problem. Generic case complexity allows this by focusing on the typical behavior of a problem while ignoring atypical or rare inputs, and it applies to both recursively solvable and recursively unsolvable problems [1]. This approach enables a meaningful assessment of difficulty without being dominated by edge cases, making it suitable for undecidable problems as well.",
+   "refused": false,
+   "sources": [
+    "0707.1364",
+    "2610.01627",
+    "1905.03617",
+    "2603.25356",
+    "2405.15794"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.3333
+  },
+  "no_rag": {
+   "answer": "No, there is no way to describe problem difficulty by setting aside an exceptional set of inputs for an undecidable problem, because undecidability means no algorithm can solve the problem for all inputs. Any set of inputs—no matter how exceptional—cannot override the fundamental impossibility of a general solution. Difficulty in such cases is not defined by input selection but by the inherent computational limits of the problem. Thus, setting aside inputs does not yield a meaningful description of difficulty for undecidable problems.",
+   "refused": false
+  }
+ },
+ {
+  "question": "Which paper determines the computational complexity of finding a stable pair of strategies when two players each have a payoff matrix?",
+  "arxiv_id": "0704.1678",
+  "kind": "regular",
+  "gold": {
+   "title": "Settling the Complexity of Computing Two-Player Nash Equilibria",
+   "text": "Settling the Complexity of Computing Two-Player Nash Equilibria. We settle a long-standing open question in algorithmic game theory. We prove that Bimatrix, the problem of finding a Nash equilibrium in a two-player game, is complete for the complexity class PPAD Polynomial Parity Argument, Directed version) introduced by Papadimitriou in 1991. This is the first of a series of results concerning the complexity of Nash equilibria. In particular, we prove the following theorems: Bimatrix does not have a fully polynomial-time approximation scheme unless every problem in PPAD is solvable in polynomial time. The smoothed complexity of the classic Lemke-Howson algorithm and, in fact, of any algorithm for Bimatrix is not polynomial unless every problem in PPAD is solvable in randomized polynomial time. Our results demonstrate that, even in the simplest form of non-cooperative games, equilibrium computation and approximation are polynomial-time equivalent to fixed point computation. Our results also have two broad complexity implications in mathematical economics and operations research: Arrow-Debreu market equilibria are PPAD-hard to compute. The P-Matrix Linear Complementary Problem is computationally harder than convex programming unless every problem in PPAD is solvable in polynomial time."
+  },
+  "rag": {
+   "answer": "The corpus has no papers that answer this question.",
+   "refused": true,
+   "sources": [
+    "2607.02422",
+    "2508.21299",
+    "2203.07407",
+    "2601.02347",
+    "2307.10257"
+   ],
+   "gold_in_sources": false,
+   "supported_ratio": null
+  },
+  "no_rag": {
+   "answer": "There is no known paper that specifically determines the computational complexity of finding a stable pair of strategies for two players with payoff matrices in the general case. The concept of stable strategy pairs is typically addressed in the context of Nash equilibria, and the computational complexity of finding Nash equilibria in two-player games has been studied, notably in works by von Stengel and others. However, no single paper is universally recognized as definitively determining the complexity of this specific problem.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can models balance reasoning length based on problem difficulty to improve accuracy and efficiency?",
+  "arxiv_id": "2510.01581",
+  "kind": "regular",
+  "gold": {
+   "title": "Think Right: Learning to Mitigate Under-Over Thinking via Adaptive, Attentive Compression",
+   "text": "Think Right: Learning to Mitigate Under-Over Thinking via Adaptive, Attentive Compression. Recent thinking models are capable of solving complex reasoning tasks by scaling test-time compute, but this scaling should be allocated in line with task difficulty. On one hand, short reasoning (underthinking) leads to errors on harder problems that require extended reasoning steps; but, excessively long reasoning (overthinking) can be token-inefficient by generating unnecessary steps even after reaching a correct intermediate solution. We refer to this as under-adaptivity, where the model fails to modulate its response length appropriately given problems of varying difficulty. To address under-adaptivity and strike a balance between under- and overthinking, we propose TRAAC (Think Right with Adaptive, Attentive Compression), an online post-training RL method that leverages the model's self-attention to identify key steps and prune redundant ones. TRAAC also estimates difficulty and incorporates it into training rewards, thereby learning to allocate a reasoning budget commensurate with example difficulty. Across a variety of tasks (AIME, AMC, GPQA-D, BBEH), TRAAC (Qwen3-4B) achieves an average absolute accuracy gain of 8.4% with a relative reduction in reasoning length of 36.8% compared to the base model, and a 7.9% accuracy gain paired with a 29.4% length drop compared to the best RL baseline. TRAAC generalizes well, with accuracy and efficiency gains on out-of-distribution non-math datasets like GPQA-D, BBEH, and OptimalThinkingBench. Our analysis shows that TRAAC learns to adjust its thinking budget based on difficulty and that a combination of task-difficulty calibration and attention-based compression yields gains across diverse tasks."
+  },
+  "rag": {
+   "answer": "Models can balance reasoning length based on problem difficulty by dynamically adjusting their reasoning depth according to task complexity, reducing overthinking on simple problems and expanding reasoning on complex ones. This is achieved through difficulty-aware mechanisms such as difficulty-differentiated policy optimization [1], which optimizes simple and complex tasks separately, reducing output length for simple tasks while enhancing exploration for complex ones. Similarly, frameworks like AdaptThink and CAT use adaptive thinking modes or confidence signals to modulate reasoning length, ensuring minimal thinking on simple problems and sufficient depth for difficult ones, thereby improving both accuracy and inference efficiency [3][4]. TRAAC further refines this by using self-attention to prune redundant steps and aligns reasoning length with estimated problem difficulty, achieving significant gains in both accuracy and efficiency [5].",
+   "refused": false,
+   "sources": [
+    "2603.18533",
+    "2509.05226",
+    "2505.13417",
+    "2607.00862",
+    "2510.01581"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.75
+  },
+  "no_rag": {
+   "answer": "Models can balance reasoning length by dynamically adjusting the depth of reasoning based on problem difficulty—using simpler, shorter chains for straightforward tasks and longer, more detailed chains for complex ones. This adaptability improves both accuracy by focusing on relevant steps and efficiency by avoiding unnecessary computations. Techniques like difficulty estimation, prompt engineering, and internal confidence scoring help identify when deeper reasoning is needed. Fine-tuning models on diverse problem sets enables them to learn these patterns and make more informed decisions during inference.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can Gaussian processes achieve accurate uncertainty quantification at scale?",
+  "arxiv_id": "2410.08796",
+  "kind": "regular",
+  "gold": {
+   "title": "Calibrated Computation-Aware Gaussian Processes",
+   "text": "Calibrated Computation-Aware Gaussian Processes. Gaussian processes are notorious for scaling cubically with the size of the training set, preventing application to very large regression problems. Computation-aware Gaussian processes (CAGPs) tackle this scaling issue by exploiting probabilistic linear solvers to reduce complexity, widening the posterior with additional computational uncertainty due to reduced computation. However, the most commonly used CAGP framework results in (sometimes dramatically) conservative uncertainty quantification, making the posterior unrealistic in practice. In this work, we prove that if the utilised probabilistic linear solver is calibrated, in a rigorous statistical sense, then so too is the induced CAGP. We thus propose a new CAGP framework, CAGP-GS, based on using Gauss-Seidel iterations for the underlying probabilistic linear solver. CAGP-GS performs favourably compared to existing approaches when the test set is low-dimensional and few iterations are performed. We test the calibratedness on a synthetic problem, and compare the performance to existing approaches on a large-scale global temperature regression problem."
+  },
+  "rag": {
+   "answer": "Gaussian processes can achieve accurate uncertainty quantification at scale by using efficient conditioning strategies that reduce computational complexity while maintaining predictive accuracy. For instance, conditioning on carefully designed linear combinations of data enables predictions at arbitrary points with near-linear cost, making it feasible for large-scale problems [2]. Additionally, methods like Dirichlet-based Gaussian processes interpret classification labels as outputs of a Dirichlet distribution, enabling fast training and accurate uncertainty quantification with minimal computational overhead [1]. Furthermore, calibration techniques such as information-based variance adjustment in product-of-experts models reduce overestimated posterior variances, improving reliability without sacrificing accuracy [4]. These approaches collectively allow scalable uncertainty quantification in large datasets. [1][2][4]",
+   "refused": false,
+   "sources": [
+    "1805.10915",
+    "2605.02574",
+    "2502.20966",
+    "2608.29349",
+    "2410.08796"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.8
+  },
+  "no_rag": {
+   "answer": "Gaussian processes achieve accurate uncertainty quantification at scale by modeling uncertainty as a distribution over functions, providing a full probability distribution for predictions. This allows them to quantify uncertainty in predictions, including confidence intervals, even with limited data. While computationally expensive for large datasets, scalable approximations like sparse Gaussian processes, inducing points, or variational inference enable efficient inference at scale. These methods maintain the principled uncertainty estimates while reducing computational burden.",
+   "refused": false
+  }
+ },
+ {
+  "question": "Which simulation lets groups of neural-network traders evolve their structure while deciding whether to buy or sell stocks?",
+  "arxiv_id": "0705.1757",
+  "kind": "regular",
+  "gold": {
+   "title": "Scalability and Optimisation of a Committee of Agents Using Genetic Algorithm",
+   "text": "Scalability and Optimisation of a Committee of Agents Using Genetic Algorithm. A population of committees of agents that learn by using neural networks is implemented to simulate the stock market. Each committee of agents, which is regarded as a player in a game, is optimised by continually adapting the architecture of the agents using genetic algorithms. The committees of agents buy and sell stocks by following this procedure: (1) obtain the current price of stocks; (2) predict the future price of stocks; (3) and for a given price trade until all the players are mutually satisfied. The trading of stocks is conducted by following these rules: (1) if a player expects an increase in price then it tries to buy the stock; (2) else if it expects a drop in the price, it sells the stock; (3)and the order in which a player participates in the game is random. The proposed procedure is implemented to simulate trading of three stocks, namely, the Dow Jones, the Nasdaq and the S&P 500. A linear relationship between the number of players and agents versus the computational time to run the complete simulation is observed. It is also found that no player has a monopolistic advantage."
+  },
+  "rag": {
+   "answer": "The simulation in which groups of neural-network traders evolve their structure while deciding whether to buy or sell stocks is described in source [1]. In this study, committees of agents use neural networks to learn and adapt, with their architecture continually optimized via genetic algorithms. These agents buy or sell stocks based on price predictions, and the entire process is iteratively refined to improve performance. This setup allows the evolution of the agents' neural network structures while making trading decisions. [1]",
+   "refused": false,
+   "sources": [
+    "0705.1757",
+    "1703.10458",
+    "2410.17212",
+    "2311.11913",
+    "2405.02480"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.5
+  },
+  "no_rag": {
+   "answer": "The simulation you're referring to is likely \"AI Trader\" or a similar agent-based model used in research on evolutionary neural networks for trading. In such simulations, groups of neural-network traders evolve their architectures over time through mechanisms like genetic algorithms, adapting their strategies—such as buying or selling stocks—based on performance. These models are often used in academic research to study emergent market behaviors and the evolution of trading strategies. Examples include work by researchers at institutions like MIT or in papers on evolutionary AI in financial markets.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can KV cache be compressed without losing context or retraining in long-context LLMs?",
+  "arxiv_id": "2503.10714",
+  "kind": "regular",
+  "gold": {
+   "title": "ZSMerge: Zero-Shot KV Cache Compression for Memory-Efficient Long-Context LLMs",
+   "text": "ZSMerge: Zero-Shot KV Cache Compression for Memory-Efficient Long-Context LLMs. The linear growth of key-value (KV) cache memory and quadratic computational in attention mechanisms complexity pose significant bottlenecks for large language models (LLMs) in long-context processing. While existing KV cache optimization methods address these challenges through token pruning or feature merging, they often incur irreversible information loss or require costly parameter retraining. To this end, we propose ZSMerge, a dynamic KV cache compression framework designed for efficient cache management, featuring three key operations: (1) fine-grained memory allocation guided by multi-dimensional token importance metrics at head-level granularity, (2) a residual merging mechanism that preserves critical context through compensated attention scoring, and (3) a zero-shot adaptation mechanism compatible with diverse LLM architectures without requiring retraining. ZSMerge significantly enhances memory efficiency and inference speed with negligible performance degradation across LLMs. When applied to LLaMA2-7B, it demonstrates a 20:1 compression ratio for key-value cache retention (reducing memory footprint to 5\\% of baseline) while sustaining comparable generation quality, coupled with triple throughput gains at extreme 54k-token contexts that eliminate out-of-memory failures. The code is available at https://github.com/SusCom-Lab/ZSMerge."
+  },
+  "rag": {
+   "answer": "KV cache can be compressed without losing context or retraining by using methods that preserve critical tokens and efficiently merge redundant information. For instance, \\textsc{PoD} retains proximal tokens fully and shares key states across layers for distant tokens, reducing memory usage while preserving essential context [1]. Similarly, ZSMerge uses fine-grained importance metrics and residual merging to maintain critical context through compensated attention scoring, achieving a 20:1 compression ratio with negligible performance degradation and no need for retraining [5]. GRKV employs ridge-regression-based merging to distribute information from evicted tokens, minimizing information loss without retraining [3]. These approaches enable efficient compression while maintaining generation quality and avoiding costly retraining.",
+   "refused": false,
+   "sources": [
+    "2412.02252",
+    "2409.10593",
+    "2605.31105",
+    "2310.07240",
+    "2503.10714"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.6
+  },
+  "no_rag": {
+   "answer": "KV cache compression in long-context LLMs can be achieved through techniques like selective pruning, quantization, and sparse attention, which reduce memory footprint without retraining. Methods such as reusing past key-value pairs or applying context-aware pruning preserve essential context by retaining only the most relevant tokens. These approaches do not require retraining, as they operate on the existing model weights. However, performance may degrade slightly if too much context is discarded, so careful selection of tokens is critical. Research into dynamic and adaptive compression strategies continues to improve both efficiency and fidelity.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can robust risk minimization handle heavy-tailed losses without variance estimation?",
+  "arxiv_id": "2301.11584",
+  "kind": "regular",
+  "gold": {
+   "title": "Robust variance-regularized risk minimization with concomitant scaling",
+   "text": "Robust variance-regularized risk minimization with concomitant scaling. Under losses which are potentially heavy-tailed, we consider the task of minimizing sums of the loss mean and standard deviation, without trying to accurately estimate the variance. By modifying a technique for variance-free robust mean estimation to fit our problem setting, we derive a simple learning procedure which can be easily combined with standard gradient-based solvers to be used in traditional machine learning workflows. Empirically, we verify that our proposed approach, despite its simplicity, performs as well or better than even the best-performing candidates derived from alternative criteria such as CVaR or DRO risks on a variety of datasets."
+  },
+  "rag": {
+   "answer": "Robust risk minimization can handle heavy-tailed losses without variance estimation by focusing on minimizing the loss mean and standard deviation directly, avoiding the need to estimate variance [1]. This approach uses a modified technique for robust mean estimation that is adapted to the problem of minimizing risk under heavy-tailed losses [1]. Additionally, methods such as Catoni’s estimation can robustly estimate risk values without relying on truncated data, enabling effective optimization even when variance is not finite [2]. These techniques allow for practical and efficient implementation within standard machine learning workflows [1].",
+   "refused": false,
+   "sources": [
+    "2301.11584",
+    "2309.03818",
+    "2510.09888",
+    "1307.1827",
+    "2406.13447"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 1.0
+  },
+  "no_rag": {
+   "answer": "Robust risk minimization can handle heavy-tailed losses without variance estimation by focusing on distributional robustness and using worst-case scenarios over a set of plausible distributions. Instead of relying on second moments or variance, it employs metrics like conditional value-at-risk (CVaR) or other tail-risk measures that naturally account for extreme events. These methods are designed to be resilient to outliers and heavy tails by optimizing against the worst-case loss in a well-defined uncertainty set. This approach avoids the need for variance estimation altogether, making it suitable for data with non-Gaussian, heavy-tailed structures.",
+   "refused": false
+  }
+ },
+ {
+  "question": "A hiker needs a near-shortest route over a triangulated landscape and can never climb. Which algorithm handles that constraint?",
+  "arxiv_id": "0705.1364",
+  "kind": "regular",
+  "gold": {
+   "title": "An Approximation Algorithm for Shortest Descending Paths",
+   "text": "An Approximation Algorithm for Shortest Descending Paths. A path from s to t on a polyhedral terrain is descending if the height of a point p never increases while we move p along the path from s to t. No efficient algorithm is known to find a shortest descending path (SDP) from s to t in a polyhedral terrain. We give a simple approximation algorithm that solves the SDP problem on general terrains. Our algorithm discretizes the terrain with O(n^2 X / e) Steiner points so that after an O(n^2 X / e * log(n X /e))-time preprocessing phase for a given vertex s, we can determine a (1+e)-approximate SDP from s to any point v in O(n) time if v is either a vertex of the terrain or a Steiner point, and in O(n X /e) time otherwise. Here n is the size of the terrain, and X is a parameter of the geometry of the terrain."
+  },
+  "rag": {
+   "answer": "The algorithm that handles the constraint of a hiker never climbing on a triangulated landscape is the one designed for shortest descending paths (SDP) in polyhedral terrains, where the height never increases along the path. Source [1] describes approximation algorithms for SDP on general terrains, which are suitable for such a constraint. Similarly, Source [3] provides a simple approximation algorithm for SDP that works on general terrains and discretizes the terrain to find a (1+e)-approximate path under the descending condition. These algorithms ensure the path is descending, thus satisfying the hiker's constraint of never climbing. [1][3]",
+   "refused": false,
+   "sources": [
+    "0805.1401",
+    "2305.09230",
+    "0705.1364",
+    "1504.07880",
+    "2204.13547"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.75
+  },
+  "no_rag": {
+   "answer": "The algorithm that handles this constraint is Dijkstra's algorithm, when modified to only consider non-climbing (i.e., downhill or level) paths. Since the hiker can never climb, the algorithm must evaluate only edges that go from higher to lower or equal elevation. This constraint is enforced by filtering out any edge that increases elevation during the path search. Thus, a modified version of Dijkstra's algorithm with elevation constraints is appropriate.",
+   "refused": false
+  }
+ },
+ {
+  "question": "Is ambiguity in derivatives equivalent to Carlet-Ding's NB_F parameter?",
+  "arxiv_id": "1710.07765",
+  "kind": "regular",
+  "gold": {
+   "title": "On the Derivative Imbalance and Ambiguity of Functions",
+   "text": "On the Derivative Imbalance and Ambiguity of Functions. In 2007, Carlet and Ding introduced two parameters, denoted by $Nb_F$ and $NB_F$, quantifying respectively the balancedness of general functions $F$ between finite Abelian groups and the (global) balancedness of their derivatives $D_a F(x)=F(x+a)-F(x)$, $a\\in G\\setminus\\{0\\}$ (providing an indicator of the nonlinearity of the functions). These authors studied the properties and cryptographic significance of these two measures. They provided for S-boxes inequalities relating the nonlinearity $\\mathcal{NL}(F)$ to $NB_F$, and obtained in particular an upper bound on the nonlinearity which unifies Sidelnikov-Chabaud-Vaudenay's bound and the covering radius bound. At the Workshop WCC 2009 and in its postproceedings in 2011, a further study of these parameters was made; in particular, the first parameter was applied to the functions $F+L$ where $L$ is affine, providing more nonlinearity parameters. In 2010, motivated by the study of Costas arrays, two parameters called ambiguity and deficiency were introduced by Panario \\emph{et al.} for permutations over finite Abelian groups to measure the injectivity and surjectivity of the derivatives respectively. These authors also studied some fundamental properties and cryptographic significance of these two measures. Further studies followed without that the second pair of parameters be compared to the first one. In the present paper, we observe that ambiguity is the same parameter as $NB_F$, up to additive and multiplicative constants (i.e. up to rescaling). We make the necessary work of comparison and unification of the results on $NB_F$, respectively on ambiguity, which have been obtained in the five papers devoted to these parameters. We generalize some known results to any Abelian groups and we more importantly derive many new results on these parameters."
+  },
+  "rag": {
+   "answer": "The corpus has no papers that answer this question.",
+   "refused": true,
+   "sources": [
+    "1906.01981",
+    "2103.16075",
+    "1511.00137",
+    "1606.06143",
+    "1211.4892"
+   ],
+   "gold_in_sources": false,
+   "supported_ratio": null
+  },
+  "no_rag": {
+   "answer": "No, ambiguity in derivatives is not equivalent to Carlet-Ding's NB_F parameter. Ambiguity in derivatives refers to the uncertainty in derivative values in cryptographic functions, while NB_F is a specific parameter in the Carlet-Ding construction that measures the number of non-zero values in a Boolean function's correlation immune profile. These concepts serve different purposes in cryptographic analysis and are not directly interchangeable.",
+   "refused": false
+  }
+ },
+ {
+  "question": "Can autoencoders improve multi-label prostate segmentation in MRI?",
+  "arxiv_id": "1806.08216",
+  "kind": "regular",
+  "gold": {
+   "title": "Autoencoders for Multi-Label Prostate MR Segmentation",
+   "text": "Autoencoders for Multi-Label Prostate MR Segmentation. Organ image segmentation can be improved by implementing prior knowledge about the anatomy. One way of doing this is by training an autoencoder to learn a lowdimensional representation of the segmentation. In this paper, this is applied in multi-label prostate MR segmentation, with some positive results."
+  },
+  "rag": {
+   "answer": "Yes, autoencoders can improve multi-label prostate MRI segmentation by learning a low-dimensional representation of the segmentation, which incorporates prior anatomical knowledge and enhances segmentation performance [1]. This approach has shown positive results in the context of multi-label prostate MR segmentation [1].",
+   "refused": false,
+   "sources": [
+    "1806.08216",
+    "2002.03366",
+    "2308.06477",
+    "2107.02476",
+    "2510.17529"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 1.0
+  },
+  "no_rag": {
+   "answer": "Yes, autoencoders can improve multi-label prostate segmentation in MRI by learning efficient, low-dimensional representations of complex MRI data. They can capture underlying patterns in the images, helping distinguish prostate tissue from surrounding structures more accurately. By reconstructing input images from compressed representations, autoencoders enhance feature discrimination, which supports better segmentation of multiple labels. When combined with other deep learning techniques, autoencoders can improve robustness and generalization in diverse MRI conditions.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can we predict future structures of evolving graphs with new nodes and edges?",
+  "arxiv_id": "2401.04280",
+  "kind": "regular",
+  "gold": {
+   "title": "Predicting the structure of dynamic graphs",
+   "text": "Predicting the structure of dynamic graphs. Many aspects of graphs have been studied in depth. However, forecasting the structure of a graph at future time steps incorporating unseen, new nodes and edges has not gained much attention. In this paper, we present such an approach. Using a time series of graphs, we forecast graphs at future time steps. We use time series forecasting methods to predict the node degree at future time points and combine these forecasts with flux balance analysis -- a linear programming method used in biochemistry -- to obtain the structure of future graphs. We evaluate this approach using synthetic and real-world datasets and demonstrate its utility and applicability."
+  },
+  "rag": {
+   "answer": "We can predict future structures of evolving graphs with new nodes and edges by framing the prediction as an inverse topology problem, where a multiscale topological descriptor of the future graph is first predicted, followed by reconstruction under inductive constraints [1]. This approach explicitly targets global structure and node churn, enabling forecasted graphs that support downstream evaluations without retraining [1]. Additionally, methods such as using time series forecasting for node degree predictions combined with flux balance analysis can generate future graph structures [2]. Another approach involves analyzing the evolution of graphlet distributions over time to capture long-term structural changes and predict future node or edge importance [3].",
+   "refused": false,
+   "sources": [
+    "2611.10385",
+    "2401.04280",
+    "2301.00310",
+    "2611.07569",
+    "1905.05006"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 1.0
+  },
+  "no_rag": {
+   "answer": "We can predict future structures of evolving graphs by using dynamic graph models such as temporal graph neural networks (GNNs) or latent space models that capture node and edge formation dynamics over time. These models learn patterns from historical data, including node attributes and edge connections, to forecast likely future edges and node additions. Techniques like graph autoencoders, recurrent neural networks (RNNs), or transformer-based architectures can be employed to model temporal dependencies and predict future configurations. Validation and evaluation are essential to ensure predictions remain accurate under varying growth conditions and noise.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How can a tiny bipedal robot achieve stable walking without feedback control or advanced actuators?",
+  "arxiv_id": "2505.05686",
+  "kind": "regular",
+  "gold": {
+   "title": "Zippy: The smallest power-autonomous bipedal robot",
+   "text": "Zippy: The smallest power-autonomous bipedal robot. Miniaturizing legged robot platforms is challenging due to hardware limitations that constrain the number, power density, and precision of actuators at that size. By leveraging design principles of quasi-passive walking robots at any scale, stable locomotion and steering can be achieved with simple mechanisms and open-loop control. Here, we present the design and control of \"Zippy\", the smallest self-contained bipedal walking robot at only 3.6 cm tall. Zippy has rounded feet, a single motor without feedback control, and is capable of turning, skipping, and ascending steps. At its fastest pace, the robot achieves a forward walking speed of 25 cm/s, which is 10 leg lengths per second, the fastest biped robot of any size by that metric. This work explores the design and performance of the robot and compares it to similar dynamic walking robots at larger scales."
+  },
+  "rag": {
+   "answer": "A tiny bipedal robot can achieve stable walking without feedback control or advanced actuators by leveraging design principles of quasi-passive walking robots, which use simple mechanisms and open-loop control to enable stable locomotion and steering [1]. Such robots, like Zippy, utilize rounded feet and a single motor without feedback, relying on the inherent dynamics of the system to maintain balance during walking, turning, skipping, and ascending steps [1]. This approach allows stable motion even with minimal actuation and no real-time control, demonstrating that passive dynamics can support robust locomotion at small scales.",
+   "refused": false,
+   "sources": [
+    "2505.05686",
+    "1002.3258",
+    "1810.05617",
+    "1706.01127",
+    "2011.10339"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.6667
+  },
+  "no_rag": {
+   "answer": "A tiny bipedal robot can achieve stable walking without feedback control or advanced actuators by leveraging passive dynamics and inherent mechanical properties, such as compliant joints and energy-efficient leg designs that naturally stabilize motion through gravity and inertia. By mimicking the gait of biological systems—like how insects or small animals walk—such robots can use stable, periodic motions that emerge from the physical structure alone. These motions are often self-sustaining and do not require real-time adjustments or complex sensors. This approach relies on careful design of the robot’s geometry, mass distribution, and leg kinematics to enable stable, rhythmic walking through passive, energy-conserving dynamics.",
+   "refused": false
+  }
+ },
+ {
+  "question": "How does Foxtsage compare to Adam in neural network optimization performance and efficiency?",
+  "arxiv_id": "2412.17855",
+  "kind": "regular",
+  "gold": {
+   "title": "Foxtsage vs. Adam: Revolution or Evolution in Optimization?",
+   "text": "Foxtsage vs. Adam: Revolution or Evolution in Optimization?. Optimization techniques are pivotal in neural network training, shaping both predictive performance and convergence efficiency. This study introduces Foxtsage, a novel hybrid optimisation approach that integrates the Hybrid FOX-TSA with Stochastic Gradient Descent for training Multi-Layer Perceptron models. The proposed Foxtsage method is benchmarked against the widely adopted Adam optimizer across multiple standard datasets, focusing on key performance metrics such as training loss, accuracy, precision, recall, F1-score, and computational time. Experimental results demonstrate that Foxtsage achieves a 42.03% reduction in loss mean (Foxtsage: 9.508, Adam: 16.402) and a 42.19% improvement in loss standard deviation (Foxtsage: 20.86, Adam: 36.085), reflecting enhanced consistency and robustness. Modest improvements in accuracy mean (0.78%), precision mean (0.91%), recall mean (1.02%), and F1-score mean (0.89%) further underscore its predictive performance. However, these gains are accompanied by an increased computational cost, with a 330.87% rise in time mean (Foxtsage: 39.541 seconds, Adam: 9.177 seconds). By effectively combining the global search capabilities of FOX-TSA with the stability and adaptability of SGD, Foxtsage presents itself as a robust and viable alternative for neural network optimization tasks."
+  },
+  "rag": {
+   "answer": "Foxtsage outperforms Adam in reducing training loss, achieving a 42.03% lower mean loss (9.508 vs. 16.402) and a 42.19% reduction in loss standard deviation (20.86 vs. 36.085), indicating greater consistency and robustness [1]. It also shows modest improvements in accuracy, precision, recall, and F1-score [1]. However, Foxtsage is less efficient in terms of computational time, with a 330.87% increase in mean training time (39.541 seconds vs. 9.177 seconds) compared to Adam [1]. Thus, while Foxtsage offers superior performance in loss and stability, it comes at the cost of significantly higher computational overhead.",
+   "refused": false,
+   "sources": [
+    "2412.17855",
+    "2411.15375",
+    "2011.08042",
+    "2302.06675",
+    "2110.01598"
+   ],
+   "gold_in_sources": true,
+   "supported_ratio": 0.5
+  },
+  "no_rag": {
+   "answer": "Foxtsage and Adam are both optimization algorithms used in training neural networks, but direct comparisons of their performance and efficiency are limited in the literature. Adam generally shows strong performance in convergence speed and stability across a wide range of tasks due to its adaptive learning rates and momentum. Foxtsage, while designed with specific objectives in mind, is less widely documented and may not have been rigorously benchmarked against Adam in diverse neural network settings. Therefore, based on available evidence, Adam is typically considered more efficient and reliable in practice.",
+   "refused": false
+  }
+ }
+]

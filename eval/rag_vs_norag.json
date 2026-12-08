@@ -1,0 +1,152 @@
+[
+ {
+  "question": "How can online systems efficiently track and prioritize service requests for SLA compliance?",
+  "arxiv_id": "1407.0697",
+  "kind": "narrow"
+ },
+ {
+  "question": "How can 4- and 5-node graphlets be efficiently sampled and counted in large networks?",
+  "arxiv_id": "1509.08089",
+  "kind": "narrow"
+ },
+ {
+  "question": "How can UAV trajectory and power be jointly optimized for secure communication in mobile relaying systems?",
+  "arxiv_id": "1803.07874",
+  "kind": "narrow"
+ },
+ {
+  "question": "How does Minimum Message Length compare to AIC, BIC, and HQ in ARMA model selection?",
+  "arxiv_id": "2110.03250",
+  "kind": "narrow"
+ },
+ {
+  "question": "How do spiking neuron models on Loihi 2 enable efficient signal processing with reduced computational overhead?",
+  "arxiv_id": "2111.03746",
+  "kind": "narrow"
+ },
+ {
+  "question": "How can integrated access and backhaul improve mmWave cell-free massive MIMO system performance?",
+  "arxiv_id": "2210.12633",
+  "kind": "narrow"
+ },
+ {
+  "question": "How can chunk-wise Conformers improve streaming ASR with better context and efficient computation?",
+  "arxiv_id": "2211.11419",
+  "kind": "narrow"
+ },
+ {
+  "question": "How do temporal attention patterns improve KV cache compression in LLMs?",
+  "arxiv_id": "2502.04077",
+  "kind": "narrow"
+ },
+ {
+  "question": "How can physical vehicle characteristics improve CAN intrusion detection in resource-constrained environments?",
+  "arxiv_id": "2503.17067",
+  "kind": "narrow"
+ },
+ {
+  "question": "Can facial video accurately estimate heart rate and SpO2 in neonates without skin contact?",
+  "arxiv_id": "2602.23771",
+  "kind": "narrow"
+ },
+ {
+  "question": "How do training strategies affect Vision Transformers' alignment with human visual perception?",
+  "arxiv_id": "2508.09850",
+  "kind": "regular"
+ },
+ {
+  "question": "How can the force and motion equations be obtained explicitly for the translating platform of a three-degree-of-freedom parallel robot?",
+  "arxiv_id": "0707.2185",
+  "kind": "regular"
+ },
+ {
+  "question": "How should vertices be laid out in memory so an update over a computational mesh runs efficiently on machines with different cache sizes?",
+  "arxiv_id": "0705.1033",
+  "kind": "regular"
+ },
+ {
+  "question": "How can sensitive data be protected in mobile GUI agents without compromising task usability?",
+  "arxiv_id": "2602.10139",
+  "kind": "regular"
+ },
+ {
+  "question": "How can mask-based lensless cameras accurately estimate depth in scenes with large depth variations?",
+  "arxiv_id": "1910.02526",
+  "kind": "regular"
+ },
+ {
+  "question": "How can multi-object tracking improve association accuracy using short and long-term cues?",
+  "arxiv_id": "1901.06129",
+  "kind": "regular"
+ },
+ {
+  "question": "How does memristive integration reduce noise in high-frequency current mirrors?",
+  "arxiv_id": "1805.06626",
+  "kind": "regular"
+ },
+ {
+  "question": "Is there a way to describe problem difficulty by setting aside an exceptional set of inputs, even for an undecidable problem?",
+  "arxiv_id": "0707.1364",
+  "kind": "regular"
+ },
+ {
+  "question": "Which paper determines the computational complexity of finding a stable pair of strategies when two players each have a payoff matrix?",
+  "arxiv_id": "0704.1678",
+  "kind": "regular"
+ },
+ {
+  "question": "How can models balance reasoning length based on problem difficulty to improve accuracy and efficiency?",
+  "arxiv_id": "2510.01581",
+  "kind": "regular"
+ },
+ {
+  "question": "How can Gaussian processes achieve accurate uncertainty quantification at scale?",
+  "arxiv_id": "2410.08796",
+  "kind": "regular"
+ },
+ {
+  "question": "Which simulation lets groups of neural-network traders evolve their structure while deciding whether to buy or sell stocks?",
+  "arxiv_id": "0705.1757",
+  "kind": "regular"
+ },
+ {
+  "question": "How can KV cache be compressed without losing context or retraining in long-context LLMs?",
+  "arxiv_id": "2503.10714",
+  "kind": "regular"
+ },
+ {
+  "question": "How can robust risk minimization handle heavy-tailed losses without variance estimation?",
+  "arxiv_id": "2301.11584",
+  "kind": "regular"
+ },
+ {
+  "question": "A hiker needs a near-shortest route over a triangulated landscape and can never climb. Which algorithm handles that constraint?",
+  "arxiv_id": "0705.1364",
+  "kind": "regular"
+ },
+ {
+  "question": "Is ambiguity in derivatives equivalent to Carlet-Ding's NB_F parameter?",
+  "arxiv_id": "1710.07765",
+  "kind": "regular"
+ },
+ {
+  "question": "Can autoencoders improve multi-label prostate segmentation in MRI?",
+  "arxiv_id": "1806.08216",
+  "kind": "regular"
+ },
+ {
+  "question": "How can we predict future structures of evolving graphs with new nodes and edges?",
+  "arxiv_id": "2401.04280",
+  "kind": "regular"
+ },
+ {
+  "question": "How can a tiny bipedal robot achieve stable walking without feedback control or advanced actuators?",
+  "arxiv_id": "2505.05686",
+  "kind": "regular"
+ },
+ {
+  "question": "How does Foxtsage compare to Adam in neural network optimization performance and efficiency?",
+  "arxiv_id": "2412.17855",
+  "kind": "regular"
+ }
+]

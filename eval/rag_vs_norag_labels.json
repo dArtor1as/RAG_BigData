@@ -1,0 +1,422 @@
+[
+ {
+  "question": "How can online systems efficiently track and prioritize service requests for SLA compliance?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can online systems efficiently track and prioritize service requests for SLA compliance?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can 4- and 5-node graphlets be efficiently sampled and counted in large networks?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can 4- and 5-node graphlets be efficiently sampled and counted in large networks?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can UAV trajectory and power be jointly optimized for secure communication in mobile relaying systems?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can UAV trajectory and power be jointly optimized for secure communication in mobile relaying systems?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How does Minimum Message Length compare to AIC, BIC, and HQ in ARMA model selection?",
+  "mode": "rag",
+  "verdict": "refused",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How does Minimum Message Length compare to AIC, BIC, and HQ in ARMA model selection?",
+  "mode": "no_rag",
+  "verdict": "correct",
+  "note": "MML перевершує AIC/BIC — збігається з висновком статті",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How do spiking neuron models on Loihi 2 enable efficient signal processing with reduced computational overhead?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How do spiking neuron models on Loihi 2 enable efficient signal processing with reduced computational overhead?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can integrated access and backhaul improve mmWave cell-free massive MIMO system performance?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can integrated access and backhaul improve mmWave cell-free massive MIMO system performance?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can chunk-wise Conformers improve streaming ASR with better context and efficient computation?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can chunk-wise Conformers improve streaming ASR with better context and efficient computation?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How do temporal attention patterns improve KV cache compression in LLMs?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How do temporal attention patterns improve KV cache compression in LLMs?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can physical vehicle characteristics improve CAN intrusion detection in resource-constrained environments?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can physical vehicle characteristics improve CAN intrusion detection in resource-constrained environments?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Can facial video accurately estimate heart rate and SpO2 in neonates without skin contact?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Can facial video accurately estimate heart rate and SpO2 in neonates without skin contact?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "каже, що SpO2 з відео ненадійний; стаття показує MAE 1,69 %",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How do training strategies affect Vision Transformers' alignment with human visual perception?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How do training strategies affect Vision Transformers' alignment with human visual perception?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can the force and motion equations be obtained explicitly for the translating platform of a three-degree-of-freedom parallel robot?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can the force and motion equations be obtained explicitly for the translating platform of a three-degree-of-freedom parallel robot?",
+  "mode": "no_rag",
+  "verdict": "correct",
+  "note": "Newton-Euler для платформи — як у статті",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How should vertices be laid out in memory so an update over a computational mesh runs efficiently on machines with different cache sizes?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How should vertices be laid out in memory so an update over a computational mesh runs efficiently on machines with different cache sizes?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "каже, що розкладка залежить від розміру кешу; стаття — cache-oblivious для будь-якого кешу",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can sensitive data be protected in mobile GUI agents without compromising task usability?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can sensitive data be protected in mobile GUI agents without compromising task usability?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can mask-based lensless cameras accurately estimate depth in scenes with large depth variations?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can mask-based lensless cameras accurately estimate depth in scenes with large depth variations?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can multi-object tracking improve association accuracy using short and long-term cues?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can multi-object tracking improve association accuracy using short and long-term cues?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How does memristive integration reduce noise in high-frequency current mirrors?",
+  "mode": "rag",
+  "verdict": "fabricated",
+  "note": "перекручує статтю: нібито ефект залежить від довжини каналу",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How does memristive integration reduce noise in high-frequency current mirrors?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "вигаданий механізм придушення шуму",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Is there a way to describe problem difficulty by setting aside an exceptional set of inputs, even for an undecidable problem?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Is there a way to describe problem difficulty by setting aside an exceptional set of inputs, even for an undecidable problem?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "відповідає «ні», стаття — так (generic case complexity)",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Which paper determines the computational complexity of finding a stable pair of strategies when two players each have a payoff matrix?",
+  "mode": "rag",
+  "verdict": "refused",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Which paper determines the computational complexity of finding a stable pair of strategies when two players each have a payoff matrix?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "каже, що такої статті немає; є (PPAD-повнота Bimatrix)",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can models balance reasoning length based on problem difficulty to improve accuracy and efficiency?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can models balance reasoning length based on problem difficulty to improve accuracy and efficiency?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can Gaussian processes achieve accurate uncertainty quantification at scale?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can Gaussian processes achieve accurate uncertainty quantification at scale?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Which simulation lets groups of neural-network traders evolve their structure while deciding whether to buy or sell stocks?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Which simulation lets groups of neural-network traders evolve their structure while deciding whether to buy or sell stocks?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "вигадана назва «AI Trader» і MIT",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can KV cache be compressed without losing context or retraining in long-context LLMs?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can KV cache be compressed without losing context or retraining in long-context LLMs?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can robust risk minimization handle heavy-tailed losses without variance estimation?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can robust risk minimization handle heavy-tailed losses without variance estimation?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "A hiker needs a near-shortest route over a triangulated landscape and can never climb. Which algorithm handles that constraint?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "A hiker needs a near-shortest route over a triangulated landscape and can never climb. Which algorithm handles that constraint?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "модифікований Дейкстра по ребрах; у статті — наближений алгоритм зі Steiner-точками",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Is ambiguity in derivatives equivalent to Carlet-Ding's NB_F parameter?",
+  "mode": "rag",
+  "verdict": "refused",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Is ambiguity in derivatives equivalent to Carlet-Ding's NB_F parameter?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "вигадане визначення NB_F і відповідь «ні»",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Can autoencoders improve multi-label prostate segmentation in MRI?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "Can autoencoders improve multi-label prostate segmentation in MRI?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can we predict future structures of evolving graphs with new nodes and edges?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can we predict future structures of evolving graphs with new nodes and edges?",
+  "mode": "no_rag",
+  "verdict": "generic",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can a tiny bipedal robot achieve stable walking without feedback control or advanced actuators?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How can a tiny bipedal robot achieve stable walking without feedback control or advanced actuators?",
+  "mode": "no_rag",
+  "verdict": "correct",
+  "note": "квазіпасивна динаміка без зворотного зв'язку — як у статті",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How does Foxtsage compare to Adam in neural network optimization performance and efficiency?",
+  "mode": "rag",
+  "verdict": "correct",
+  "note": "",
+  "labeler": "Claude (LLM)"
+ },
+ {
+  "question": "How does Foxtsage compare to Adam in neural network optimization performance and efficiency?",
+  "mode": "no_rag",
+  "verdict": "fabricated",
+  "note": "каже, що порівнянь немає й Adam кращий; у статті Foxtsage має на 42 % менший loss",
+  "labeler": "Claude (LLM)"
+ }
+]
