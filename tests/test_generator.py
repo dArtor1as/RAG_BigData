@@ -76,7 +76,7 @@ class Answer(unittest.TestCase):
         llm = mock.Mock(return_value="Neighboring sensor nodes share relaying to save battery energy [1].")
         with mock.patch.object(generator, "generate", llm):
             result = generator.answer("How do sensor nodes save battery energy?", k=2, model="m",
-                                      backend="ollama", thresholds=self.thresholds)
+                                      thresholds=self.thresholds)
         prompt = llm.call_args.args[0]
         self.assertIn("Source [1]\nTitle: Sensor energy\nAbstract: Neighboring", prompt)
         self.assertIn("Source [2]", prompt)
@@ -90,8 +90,7 @@ class Answer(unittest.TestCase):
         llm = mock.Mock()
         with mock.patch.object(query, "generate", return_value="What is the best temperature for baking bread?"), \
                 mock.patch.object(generator, "generate", llm):
-            result = generator.answer("Яка найкраща температура для випікання хліба?", backend="ollama",
-                                      model="m", thresholds={"low": 0.99, "high": 0.99})
+            result = generator.answer("Яка найкраща температура для випікання хліба?", model="m", thresholds={"low": 0.99, "high": 0.99})
         llm.assert_not_called()
         self.assertTrue(result["refused"])
         self.assertEqual(result["refusal_reason"], "low_score")
@@ -99,7 +98,7 @@ class Answer(unittest.TestCase):
 
     def test_grey_zone_answers_with_uncertain_confidence(self):
         with mock.patch.object(generator, "generate", return_value="Nodes share relaying [1].") as llm:
-            result = generator.answer("How do sensor nodes save battery energy?", backend="ollama", model="m",
+            result = generator.answer("How do sensor nodes save battery energy?", model="m",
                                       thresholds={"low": 0.1, "high": 0.99})
         llm.assert_called_once()
         self.assertFalse(result["refused"])
@@ -109,8 +108,7 @@ class Answer(unittest.TestCase):
         for reply in ("NOT_FOUND", "The provided sources do not explain this. NOT_FOUND",
                       "The sources do not specify how bees make honey."):
             with mock.patch.object(generator, "generate", return_value=reply):
-                result = generator.answer("How do sensor nodes save battery energy?", backend="ollama",
-                                          model="m", thresholds=self.thresholds)
+                result = generator.answer("How do sensor nodes save battery energy?", model="m", thresholds=self.thresholds)
             self.assertTrue(result["refused"], reply)
             self.assertEqual(result["refusal_reason"], "llm")
 
@@ -119,7 +117,7 @@ class Answer(unittest.TestCase):
         translation = "How do sensor nodes save battery energy?"
         with mock.patch.object(query, "generate", return_value=translation), \
                 mock.patch.object(generator, "generate", return_value="Вузли передають дані по черзі [1].") as llm:
-            result = generator.answer(question, backend="ollama", model="m", thresholds=self.thresholds)
+            result = generator.answer(question, model="m", thresholds=self.thresholds)
         self.assertEqual(result["search_query"], translation)
         self.assertEqual(result["sources"][0]["arxiv_id"], "0704.0001")
         expected = float(bow([translation])[0] @ bow([DOCS[0]["text"]])[0])
@@ -131,7 +129,7 @@ class Answer(unittest.TestCase):
     def test_english_question_is_not_translated(self):
         with mock.patch.object(query, "generate") as translate, \
                 mock.patch.object(generator, "generate", return_value="Nodes share relaying [1]."):
-            result = generator.answer("How do sensor nodes save battery energy?", backend="ollama", model="m",
+            result = generator.answer("How do sensor nodes save battery energy?", model="m",
                                       thresholds=self.thresholds)
         translate.assert_not_called()
         self.assertIsNone(result["search_query"])
@@ -140,7 +138,7 @@ class Answer(unittest.TestCase):
     def test_style_changes_length_rule_and_token_limit(self):
         for style in ("short", "detailed"):
             with mock.patch.object(generator, "generate", return_value="Nodes share relaying [1].") as llm:
-                result = generator.answer("How do sensor nodes save battery energy?", backend="ollama", model="m",
+                result = generator.answer("How do sensor nodes save battery energy?", model="m",
                                           thresholds=self.thresholds, style=style)
             self.assertIn(generator.STYLES[style]["rag"], llm.call_args.kwargs["system"])
             self.assertEqual(llm.call_args.kwargs["max_tokens"], generator.STYLES[style]["max_tokens"])
@@ -150,7 +148,7 @@ class Answer(unittest.TestCase):
 
     def test_without_rag_no_sources(self):
         with mock.patch.object(generator, "generate", return_value="Plain answer.") as llm:
-            result = generator.answer("What is BERT?", use_rag=False, backend="ollama", model="m")
+            result = generator.answer("What is BERT?", use_rag=False, model="m")
         self.assertEqual(result["sources"], [])
         self.assertEqual(result["answer"], "Plain answer.")
         self.assertNotIn("Source [", llm.call_args.args[0])
@@ -158,8 +156,7 @@ class Answer(unittest.TestCase):
     def test_hyde_uses_query_similarity_for_refusal(self):
         with mock.patch.object(query, "generate", return_value="Sensor nodes relay to save battery energy."), \
                 mock.patch.object(generator, "generate", return_value="Nodes share relaying [1]."):
-            result = generator.answer("How do sensor nodes save battery energy?", hyde=True, backend="ollama",
-                                      model="m", thresholds=self.thresholds)
+            result = generator.answer("How do sensor nodes save battery energy?", hyde=True, model="m", thresholds=self.thresholds)
         self.assertEqual(result["hyde_passage"], "Sensor nodes relay to save battery energy.")
         expected = float(bow(["How do sensor nodes save battery energy?"])[0] @ bow([DOCS[0]["text"]])[0])
         self.assertAlmostEqual(result["relevance"], expected, places=5)

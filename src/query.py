@@ -35,27 +35,25 @@ def language(text: str) -> str:
     return "uk" if re.search(r"[а-яіїєґё]", text, re.IGNORECASE) else "en"
 
 
-def translate_query(query: str, model: str | None = None, backend: str | None = None) -> str:
+def translate_query(query: str, model: str | None = None) -> str:
     """Переклад питання англійською для пошуку.
 
     BGE розбиває кирилицю на окремі літери і на українське питання знаходить статті
     про українську мову, а не про тему питання. Англійський переклад повертає пошук,
     поріг і reranker до мови, на якій їх калібрували.
     """
-    text = generate(query, system=TRANSLATE_SYSTEM, model=model, backend=backend,
-                    temperature=0.0, max_tokens=100).strip().strip('"')
+    text = generate(query, system=TRANSLATE_SYSTEM, model=model, temperature=0.0, max_tokens=100).strip().strip('"')
     return text or query
 
 
-def hyde_passage(query: str, model: str | None = None, backend: str | None = None) -> str:
+def hyde_passage(query: str, model: str | None = None) -> str:
     """HyDE (Gao et al., 2022): LLM пише гіпотетичну анотацію, яка відповідає на питання.
 
     Коротке питання і довга анотація лежать у просторі ембедінгів далеко одне від одного,
     а дві анотації — близько. Тому шукати за вектором вигаданої анотації точніше.
     Факти в ній можуть бути вигадані — це не страшно, вона потрібна лише для пошуку.
     """
-    return generate(HYDE_PROMPT.format(query=query), system=HYDE_SYSTEM, model=model,
-                    backend=backend, temperature=0.7, max_tokens=256)
+    return generate(HYDE_PROMPT.format(query=query), system=HYDE_SYSTEM, model=model, temperature=0.7, max_tokens=256)
 
 
 def hyde_vector(q_vec: np.ndarray, p_vec: np.ndarray) -> np.ndarray:
@@ -84,9 +82,15 @@ def rerank(query: str, hits: list[dict], top_n: int) -> list[dict]:
     return [{**h, "rerank_score": float(s)} for h, s in ranked[:top_n]]
 
 
-def retrieve(query: str, k: int = 5, hyde: bool = False, use_rerank: bool = False,
-             model: str | None = None, backend: str | None = None, timings: Timings | None = None,
-             translate: bool = True):
+def retrieve(
+        query: str, 
+        k: int = 5, 
+        hyde: bool = False, 
+        use_rerank: bool = False,
+        model: str | None = None,
+        timings: Timings | None = None,
+        translate: bool = True
+    ):
     """Повертає (hits, info).
 
     info: relevance (косинус питання з найкращою анотацією, для порогу відмови),
@@ -101,13 +105,13 @@ def retrieve(query: str, k: int = 5, hyde: bool = False, use_rerank: bool = Fals
         # Перекладає завжди основна модель бекенда: qwen3:0.6b плутає терміни
         # («федеративне навчання» → «federal education»), і пошук іде не туди.
         with timings.stage("translate"):
-            translated = query = translate_query(query, backend=backend)
+            translated = query = translate_query(query)
 
     with timings.stage("encode"):
         q_vec = retriever.encode([query], "query")
     if hyde:
         with timings.stage("hyde"):
-            passage = hyde_passage(query, model=model, backend=backend)
+            passage = hyde_passage(query, model=model)
         with timings.stage("encode"):
             vec = hyde_vector(q_vec, retriever.encode([passage], "passage"))
     else:

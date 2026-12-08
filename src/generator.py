@@ -1,4 +1,5 @@
-"""Генерація відповіді за знайденими анотаціями: answer() — спільний контракт команди.
+"""
+Генерація відповіді за знайденими анотаціями: answer() — спільний контракт команди.
 
     from src.generator import answer
     result = answer("How can sensor networks save battery?", k=5, model="qwen3:4b-instruct",
@@ -15,10 +16,12 @@ from functools import partial
 
 from .citations import supported_ratio, verify_citations
 from .corpus import abstract_of
-from .llm import default_backend, default_model, generate
+from .llm import default_model, generate
 from .timings import Timings
 from .query import confidence, language, load_thresholds, retrieve
 from .retriever import get_retriever
+
+# --- Промпти й налаштування -------------------------------------------------
 
 MAX_SOURCE_CHARS = 1500  # ~350 токенів на анотацію: вистачає майже для всіх анотацій arXiv
 NOT_FOUND = "NOT_FOUND"
@@ -51,6 +54,12 @@ REFUSAL = {
     "en": "The corpus has no papers that answer this question.",
 }
 
+# Значення refusal_reason: за ними cli.py і app.py вибирають, що показати користувачеві.
+REFUSED_BY_THRESHOLD = "low_score"
+REFUSED_BY_LLM = "llm"
+
+
+# --- Побудова промпту -------------------------------------------------------
 
 def build_context(sources: list[dict]) -> str:
     blocks = []
@@ -69,15 +78,73 @@ def build_prompt(query: str, sources: list[dict]) -> str:
             f"If the sources do not answer the question, reply {NOT_FOUND}.")
 
 
+def is_refusal(text: str) -> bool:
+    """Модель не відповіла: порожній текст, слово NOT_FOUND або фраза «The sources do not…»."""
+    return not text.strip() or NOT_FOUND in text.upper() or bool(_DECLINE.search(text))
+
+
+# --- Кроки answer() ---------------------------------------------------------
+
+def _validate(query: str, style: str) -> None:
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("Питання має бути непорожнім рядком.")
+    if style not in STYLES:
+        raise ValueError(f"Невідомий формат відповіді {style!r}, можливі: {', '.join(STYLES)}.")
+    
+
+def _new_result(config: dict, timings: Timings) -> dict:
+    """Порожній результат з усіма ключами, щоб cli.py і app.py не перевіряли їх наявність."""
+    return {
+        "answer": "", "sources": [], "refused": False, "refusal_reason": None,
+        "confidence": None, "relevance": None,
+        "claims": [], "supported_ratio": None, "citations_checked": False,
+        "hyde_passage": None, "search_query": None,
+        "timings": timings, "config": config,
+    }
+
+
 def _source_record(n: int, hit: dict) -> dict:
     return {"n": n, **hit, "url": f"https://arxiv.org/abs/{hit['arxiv_id']}"}
 
 
-def answer(query: str, k: int = 5, model: str | None = None, use_rag: bool = True,
-           hyde: bool = False, rerank: bool = False, backend: str | None = None,
-           verify: bool = True, refuse: bool = True, thresholds: dict | None = None,
-           translate: bool = True, style: str = "short") -> dict:
-    """Відповідь на питання з пронумерованими джерелами.
+def _refuse(result: dict, lang: str, reason: str) -> dict:
+    """Замінює відповідь стандартною відмовою мовою питання."""
+    result.update(answer=REFUSAL[lang], refused=True, refusal_reason=reason)
+    return result
+
+
+def _answer_without_rag(result: dict, query: str, fmt: dict, model: str) -> dict:
+    """Бейзлайн для порівняння: питання йде в LLM без пошуку й без джерел."""
+    with result["timings"].stage("llm"):
+        result["answer"] = generate(query, system=SYSTEM_PLAIN.format(length=fmt["plain"]), model=model, max_tokens=fmt["max_tokens"])
+    return result
+
+def _check_citations(result: dict, text: str, hits: list[dict]) -> None:
+    """Заповнює claims і supported_ratio: чи підтверджують процитовані анотації кожне речення."""
+    result["citations_checked"] = True
+    with result["timings"].stage("verify"):
+        encode = partial(get_retriever().encode, side="passage")
+        result["claims"] = verify_citations(text, hits, encode)
+        result["supported_ratio"] = supported_ratio(result["claims"])
+
+
+# --- Публічна точка входу ---------------------------------------------------
+
+def answer(
+        query: str,                         # питання користувача
+        k: int = 5,                         # максимум джерел для llm
+        model: str | None = None,           # назва llm
+        use_rag: bool = True,               # використання rag
+        hyde: bool = False,                 # пошку за гіпотетичною анотацією
+        rerank: bool = False,               # переоцінка кандидатів (cross-encoder)
+        verify: bool = True,                # перевірка цитат у відповіді
+        refuse: bool = True,                # застосування порогу відмови
+        thresholds: dict | None = None,     # словник low, high для відмови, попередження або звичайної відповіді
+        translate: bool = True,             # факт перекладання
+        style: str = "short"                # формат відповіді
+    ) -> dict:
+    """
+    Відповідь на питання з пронумерованими джерелами.
 
     use_rag=False — питання йде в LLM без пошуку (бейзлайн для порівняння).
     Якщо схожість питання з найкращою анотацією нижча за нижній поріг — відмова без LLM;
@@ -88,58 +155,40 @@ def answer(query: str, k: int = 5, model: str | None = None, use_rag: bool = Tru
     енкодер BGE не зіставляє українське речення з англійською анотацією.
     style: "short" (2-6 речень) або "detailed" (6-10 речень з описом кожного джерела).
     """
-    if not isinstance(query, str) or not query.strip():
-        raise ValueError("Питання має бути непорожнім рядком.")
-    if style not in STYLES:
-        raise ValueError(f"Невідомий формат відповіді {style!r}, можливі: {', '.join(STYLES)}.")
+    _validate(query, style)
     fmt = STYLES[style]
     query = query.strip()
-    backend = backend or default_backend()
-    model = model or default_model(backend)
-    timings = Timings()
-    result = {
-        "answer": "", "sources": [], "refused": False, "refusal_reason": None,
-        "confidence": None, "relevance": None,
-        "claims": [], "supported_ratio": None, "citations_checked": False,
-        "hyde_passage": None, "search_query": None,
-        "timings": timings,
-        "config": {"k": k, "model": model, "backend": backend, "use_rag": use_rag,
-                   "hyde": hyde, "rerank": rerank, "translate": translate, "style": style},
-    }
+    lang = language(query)
+    model = model or default_model()
+
+    config = {"k": k, "model": model, "use_rag": use_rag, "hyde": hyde, "rerank": rerank, "translate": translate, "style": style}
+    result = _new_result(config, Timings())
+    timings = result["timings"]
 
     if not use_rag:
-        with timings.stage("llm"):
-            result["answer"] = generate(query, system=SYSTEM_PLAIN.format(length=fmt["plain"]), model=model,
-                                        backend=backend, max_tokens=fmt["max_tokens"])
-        return result
+        return _answer_without_rag(result, query, fmt, model)
 
-    hits, info = retrieve(query, k=k, hyde=hyde, use_rerank=rerank, model=model, backend=backend,
-                          timings=timings, translate=translate)
-    result["sources"] = [_source_record(n, h) for n, h in enumerate(hits, 1)]
-    result["hyde_passage"] = info["hyde_passage"]
-    result["search_query"] = info["search_query"]
-    result["relevance"] = info["relevance"]
+    # 1. Пошук (з перекладом, HyDE і reranker, якщо ввімкнені).
+    hits, info = retrieve(query, k=k, hyde=hyde, use_rerank=rerank, model=model, timings=timings, translate=translate)
     thresholds = thresholds or load_thresholds()
-    result["config"]["thresholds"] = thresholds
-    result["confidence"] = confidence(info["relevance"], thresholds)
+    config["thresholds"] = thresholds
+    result.update(sources=[_source_record(n, h) for n, h in enumerate(hits, 1)],
+                  hyde_passage=info["hyde_passage"], search_query=info["search_query"],
+                  relevance=info["relevance"], confidence=confidence(info["relevance"], thresholds))
 
+    # 2. Відмова за порогом: до LLM справа не доходить.
     if refuse and result["confidence"] == "low":
-        result.update(answer=REFUSAL[language(query)], refused=True, refusal_reason="low_score")
-        return result
+        return _refuse(result, lang, REFUSED_BY_THRESHOLD)
 
+    # 3. Генерація; модель сама може відмовити, якщо у джерелах немає відповіді.
     with timings.stage("llm"):
         system = SYSTEM_RAG.format(length=fmt["rag"], not_found=NOT_FOUND)
-        text = generate(build_prompt(query, hits), system=system, model=model, backend=backend,
-                        max_tokens=fmt["max_tokens"])
-    if not text.strip() or NOT_FOUND in text.upper() or _DECLINE.search(text):
-        result.update(answer=REFUSAL[language(query)], refused=True, refusal_reason="llm")
-        return result
+        text = generate(build_prompt(query, hits), system=system, model=model, max_tokens=fmt["max_tokens"])
+    if is_refusal(text):
+        return _refuse(result, lang, REFUSED_BY_LLM)
     result["answer"] = text
 
-    if verify and language(query) == "en":
-        result["citations_checked"] = True
-        with timings.stage("verify"):
-            encode = partial(get_retriever().encode, side="passage")
-            result["claims"] = verify_citations(text, hits, encode)
-            result["supported_ratio"] = supported_ratio(result["claims"])
+    # 4. Перевірка цитат (лише для англійських відповідей).
+    if verify and lang == "en":
+        _check_citations(result, text, hits)
     return result

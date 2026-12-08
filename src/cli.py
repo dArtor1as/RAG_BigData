@@ -11,12 +11,11 @@ import json
 
 from .citations import STATUS_LABELS
 from .generator import STYLES, answer
-from .llm import BACKENDS
 
 
 def print_result(result: dict) -> None:
     cfg = result["config"]
-    print(f"\n== Відповідь ({cfg['model']}, {cfg['backend']}, RAG={'так' if cfg['use_rag'] else 'ні'}, "
+    print(f"\n== Відповідь ({cfg['model']}, RAG={'так' if cfg['use_rag'] else 'ні'}, "
           f"HyDE={'так' if cfg['hyde'] else 'ні'}, reranker={'так' if cfg['rerank'] else 'ні'})\n")
     if result["search_query"]:
         print(f"[пошук за перекладом: {result['search_query']}]\n")
@@ -58,8 +57,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("query")
     p.add_argument("-k", type=int, default=5, help="кількість джерел для LLM")
-    p.add_argument("--model", help="модель LLM (за замовчуванням qwen3:4b-instruct для ollama)")
-    p.add_argument("--backend", choices=BACKENDS)
+    p.add_argument("--model", help="модель LLM (за замовчуванням qwen3:4b-instruct)")
     p.add_argument("--no-rag", action="store_true", help="питати LLM без пошуку")
     p.add_argument("--hyde", action="store_true", help="пошук за гіпотетичною анотацією")
     p.add_argument("--rerank", action="store_true", help="переоцінити топ-50 cross-encoder'ом")
@@ -71,8 +69,7 @@ def main():
     args = p.parse_args()
 
     result = answer(args.query, k=args.k, model=args.model, use_rag=not args.no_rag, hyde=args.hyde,
-                    rerank=args.rerank, backend=args.backend, refuse=not args.no_refuse,
-                    translate=not args.no_translate, style=args.style)
+                    rerank=args.rerank, refuse=not args.no_refuse, translate=not args.no_translate, style=args.style)
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     else:

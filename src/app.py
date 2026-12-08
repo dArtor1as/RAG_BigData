@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.citations import STATUS_LABELS
 from src.generator import answer
-from src.llm import DEFAULT_MODELS
+from src.llm import LLM_MODELS
 from src.query import load_thresholds
 from src.retriever import get_retriever
 
@@ -48,9 +48,7 @@ papers, encoder, index_kind = warm_up()
 
 with st.sidebar:
     st.header("Налаштування")
-    backend = st.radio("Бекенд LLM", ["ollama", "gemini"], horizontal=True)
-    models = ["qwen3:4b-instruct", "qwen3:0.6b"] if backend == "ollama" else [DEFAULT_MODELS["gemini"], "gemini-2.5-flash-lite"]
-    model = st.selectbox("Модель", models)
+    model = st.selectbox("Модель", LLM_MODELS)
     k = st.slider("Кількість джерел k", 1, 10, 5)
     style = st.radio("Формат відповіді", ["short", "detailed"], horizontal=True,
                      format_func={"short": "Коротко", "detailed": "Детально"}.get,
@@ -76,7 +74,7 @@ if st.button("Запитати", type="primary", disabled=not query.strip()):
     with st.spinner("Шукаю і генерую відповідь…"):
         try:
             result = answer(query, k=k, model=model, use_rag=use_rag, hyde=hyde, rerank=rerank,
-                            backend=backend, refuse=refuse, thresholds={"low": low, "high": high},
+                            refuse=refuse, thresholds={"low": low, "high": high},
                             translate=translate, style=style)
         except Exception as error:  # показуємо помилку в інтерфейсі замість падіння сторінки
             st.error(f"{type(error).__name__}: {error}")

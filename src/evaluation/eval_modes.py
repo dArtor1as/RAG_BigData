@@ -10,7 +10,7 @@ import argparse
 from pathlib import Path
 
 from ..common import DEFAULT_QUESTIONS, ROOT, read_questions, write_csv
-from ..llm import default_backend, default_model
+from ..llm import default_model
 from ..query import RERANK_CANDIDATES, hyde_passage, hyde_vector, rerank
 from ..retriever import get_retriever
 
@@ -27,13 +27,13 @@ def _ranks(question: str, hits: list[dict], gold: str) -> tuple[int | None, int 
     return _rank([h["arxiv_id"] for h in hits], gold), _rank([h["arxiv_id"] for h in reranked], gold)
 
 
-def ranks_for(question: str, gold: str, model: str, backend: str) -> dict:
+def ranks_for(question: str, gold: str, model: str) -> dict:
     retriever = get_retriever()
     q_vec = retriever.encode([question], "query")
     hits = retriever.search_vector(q_vec, RERANK_CANDIDATES)
     base, base_rr = _ranks(question, hits, gold)
 
-    passage = hyde_passage(question, model=model, backend=backend)
+    passage = hyde_passage(question, model=model)
     vec = hyde_vector(q_vec, retriever.encode([passage], "passage"))
     hyde, hyde_rr = _ranks(question, retriever.search_vector(vec, RERANK_CANDIDATES), gold)
     return {"relevance": round(hits[0]["score"], 4), "base": base, "rerank": base_rr,
@@ -55,17 +55,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--questions", type=Path, nargs="+", default=[DEFAULT_QUESTIONS])
     p.add_argument("--model", default=None)
-    p.add_argument("--backend", default=None)
     p.add_argument("--out", type=Path, default=ROOT / "results" / "sample")
     args = p.parse_args()
-    backend = args.backend or default_backend()
-    model = args.model or default_model(backend)
+    model = args.model or default_model()
 
     rows = []
     for path in args.questions:
         for item in read_questions(path):
             row = {"source": path.name, "question": item["question"], "arxiv_id": item["arxiv_id"],
-                   **ranks_for(item["question"], item["arxiv_id"], model, backend)}
+                   **ranks_for(item["question"], item["arxiv_id"], model)}
             rows.append(row)
             print(f"{len(rows):3} " + " ".join(f"{m}={row[m] or '-'}" for m in MODES), flush=True)
 
@@ -74,7 +72,7 @@ def main():
 
     n = len(rows)
     lines = [f"Місце цільової статті, {n} питань ({', '.join(p.name for p in args.questions)}), "
-             f"HyDE: {model} ({backend}). HyDE пише анотацію з температурою 0.7, тож від запуску "
+             f"HyDE: {model}. HyDE пише анотацію з температурою 0.7, тож від запуску "
              f"до запуску числа трохи відрізняються.", "",
              "| Пошук | Recall@1 | Recall@5 | MRR@5 |", "| --- | ---: | ---: | ---: |"]
     for s in summary(rows):
