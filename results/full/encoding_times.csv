@@ -1,0 +1,4 @@
+papers,platform,gpu,measured_papers_per_second,estimated_seconds,estimated_minutes,estimated_hh_mm_ss
+10000,Google Colab,Tesla T4,125.0023,79.999,1.333,0:01:20
+100000,Google Colab,Tesla T4,125.0023,799.985,13.333,0:13:20
+1058983,Google Colab,Tesla T4,125.0023,8471.71,141.195,2:21:12
